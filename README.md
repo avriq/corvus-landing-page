@@ -2,7 +2,7 @@
 
 Template landing page modern untuk produk digital dan layanan B2B, dengan implementasi contoh untuk brand **Corvus** — perusahaan cybersecurity enterprise. Dibangun dengan **Nuxt 4 + Vue 3 + TypeScript**, static-first, ringan, dan siap dihubungkan ke backend atau CRM.
 
-Repo ini bukan hanya satu halaman: tersedia landing page utama, halaman produk **Nebula**, halaman konversi **Schedule Audit**, halaman legal, serta form audit yang bisa dipakai ulang.
+Repo ini bukan hanya satu halaman: tersedia landing page utama, halaman produk **Nebula**, halaman konversi **Schedule Audit**, halaman detail **studi kasus**, halaman legal, serta form audit yang bisa dipakai ulang.
 
 ## Landing page ini untuk apa?
 
@@ -70,15 +70,17 @@ app/
   app.vue                     # shell: header, main, footer, audit dialog
   assets/css/main.css         # token + reset + grid/editorial helpers + reveal
   components/                 # komponen UI: tombol, kartu, FAQ, dialog, AuditRequestForm, NebulaConsole
-  sections/                   # section landing + sections/nebula + sections/audit
+  sections/                   # section landing + sections/nebula + sections/audit + sections/cases
   pages/index.vue             # komposisi landing
   pages/nebula.vue            # halaman produk Nebula by Corvus
   pages/schedule-audit.vue    # halaman Schedule audit
+  pages/cases/[slug].vue      # halaman detail studi kasus
   pages/privacy.vue           # halaman legal
   pages/terms.vue
   data/landing.ts             # seluruh konten landing (typed)
   data/nebula.ts              # konten halaman produk Nebula (typed)
   data/audit.ts               # konten halaman Schedule audit (typed)
+  data/cases.ts               # konten detail studi kasus (typed)
   composables/useAudit.ts     # state dialog audit
   plugins/reveal.ts           # directive v-reveal (IntersectionObserver)
 server/api/audit.post.ts      # endpoint form audit

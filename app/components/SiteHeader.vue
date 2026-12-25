@@ -9,14 +9,21 @@ const menuOpen = ref(false)
 const onHome = computed(() => route.path === '/')
 const isNebula = computed(() => route.path === '/nebula')
 const isScheduleAudit = computed(() => route.path === '/schedule-audit')
-const hasDarkHero = computed(() => onHome.value || isNebula.value || isScheduleAudit.value)
-const solid = computed(() => scrolled.value || menuOpen.value || !hasDarkHero.value)
-const ctaLabel = computed(() =>
-  isNebula.value ? 'Book a demo' : isScheduleAudit.value ? 'Talk to an expert' : 'Get Template'
+const isCaseDetail = computed(
+  () => route.path === '/cases' || route.path.startsWith('/cases/')
 )
+const hasDarkHero = computed(
+  () => onHome.value || isNebula.value || isScheduleAudit.value || isCaseDetail.value
+)
+const solid = computed(() => scrolled.value || menuOpen.value || !hasDarkHero.value)
+const ctaLabel = computed(() => {
+  if (isNebula.value) return 'Book a demo'
+  if (isScheduleAudit.value || isCaseDetail.value) return 'Talk to an expert'
+  return 'Get Template'
+})
 const ctaHref = computed(() => {
   if (isScheduleAudit.value) return '#audit-form'
-  if (isNebula.value) return '/schedule-audit'
+  if (isNebula.value || isCaseDetail.value) return '/schedule-audit'
   return hrefFor('#pricing')
 })
 
@@ -26,13 +33,15 @@ function hrefFor(href: string) {
 
 function navHref(href: string, label: string) {
   if (isScheduleAudit.value && label === 'Contact') return '#audit-form'
+  if (isCaseDetail.value && label === 'Cases') return '/cases'
   return hrefFor(href)
 }
 
 function isActive(label: string) {
   return (
     (isNebula.value && label === 'Product') ||
-    (isScheduleAudit.value && label === 'Contact')
+    (isScheduleAudit.value && label === 'Contact') ||
+    (isCaseDetail.value && label === 'Cases')
   )
 }
 

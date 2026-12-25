@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { nextTick, reactive, ref } from 'vue'
-import { ChevronDown, CircleCheck, LockKeyhole } from 'lucide-vue-next'
+import { CircleCheck, LockKeyhole } from 'lucide-vue-next'
 import {
   complianceOptions,
   teamSizeOptions,
@@ -11,9 +11,9 @@ const defaults = () => ({
   name: '',
   email: '',
   company: '',
-  teamSize: teamSizeOptions[2],
-  complianceTarget: complianceOptions[0],
-  window: windowOptions[0],
+  teamSize: teamSizeOptions[2] ?? '',
+  complianceTarget: complianceOptions[0] ?? '',
+  window: windowOptions[0] ?? '',
   message: '',
   website: '',
   consent: false
@@ -40,12 +40,12 @@ function resetForm() {
 
 function validate() {
   clearErrors()
-  if (form.name.length < 2) errors.name = 'Please enter your name.'
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
+  if (form.name.trim().length < 2) errors.name = 'Please enter your name.'
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
     errors.email = 'Please enter a valid work email.'
   }
-  if (form.company.length < 2) errors.company = 'Please enter your company.'
-  if (form.message.length < 10) {
+  if (form.company.trim().length < 2) errors.company = 'Please enter your company.'
+  if (form.message.trim().length < 10) {
     errors.message = 'Tell us a little more about your environment.'
   }
   if (!form.consent) errors.consent = 'Please confirm we can contact you about this request.'
@@ -64,10 +64,10 @@ async function submit() {
     await $fetch('/api/audit', {
       method: 'POST',
       body: {
-        name: form.name,
-        email: form.email,
-        company: form.company,
-        message: form.message,
+        name: form.name.trim(),
+        email: form.email.trim(),
+        company: form.company.trim(),
+        message: form.message.trim(),
         website: form.website,
         context: `Schedule audit — ${form.teamSize} · ${form.complianceTarget} · ${form.window}`
       }
@@ -126,119 +126,90 @@ async function submit() {
       <form class="audit-form__form" novalidate @submit.prevent="submit">
         <div class="audit-form__fields">
           <div class="audit-form__row">
-            <label class="audit-field" :class="{ 'has-error': errors.name }" for="audit-name">
-              <span class="audit-field__label">Full name</span>
-              <input
-                id="audit-name"
-                v-model.trim="form.name"
-                class="audit-field__control"
-                type="text"
-                name="name"
-                autocomplete="name"
-                placeholder="Jordan Lee"
-                :aria-invalid="Boolean(errors.name)"
-              />
-              <span v-if="errors.name" class="audit-field__error" role="alert">{{ errors.name }}</span>
-            </label>
-
-            <label class="audit-field" :class="{ 'has-error': errors.email }" for="audit-email">
-              <span class="audit-field__label">Work email</span>
-              <input
-                id="audit-email"
-                v-model.trim="form.email"
-                class="audit-field__control"
-                type="email"
-                name="email"
-                autocomplete="email"
-                placeholder="jordan@company.com"
-                :aria-invalid="Boolean(errors.email)"
-              />
-              <span v-if="errors.email" class="audit-field__error" role="alert">{{ errors.email }}</span>
-            </label>
-          </div>
-
-          <div class="audit-form__row">
-            <label class="audit-field" :class="{ 'has-error': errors.company }" for="audit-company">
-              <span class="audit-field__label">Company</span>
-              <input
-                id="audit-company"
-                v-model.trim="form.company"
-                class="audit-field__control"
-                type="text"
-                name="organization"
-                autocomplete="organization"
-                placeholder="Northstar Bank"
-                :aria-invalid="Boolean(errors.company)"
-              />
-              <span v-if="errors.company" class="audit-field__error" role="alert">
-                {{ errors.company }}
-              </span>
-            </label>
-
-            <label class="audit-field" for="audit-team-size">
-              <span class="audit-field__label">Security team size</span>
-              <span class="audit-field__select">
-                <select id="audit-team-size" v-model="form.teamSize" class="audit-field__control">
-                  <option v-for="size in teamSizeOptions" :key="size" :value="size">{{ size }}</option>
-                </select>
-                <ChevronDown :size="16" :stroke-width="1.8" aria-hidden="true" />
-              </span>
-            </label>
-          </div>
-
-          <div class="audit-form__row">
-            <label class="audit-field" for="audit-compliance">
-              <span class="audit-field__label">Compliance target</span>
-              <span class="audit-field__select">
-                <select id="audit-compliance" v-model="form.complianceTarget" class="audit-field__control">
-                  <option v-for="target in complianceOptions" :key="target" :value="target">
-                    {{ target }}
-                  </option>
-                </select>
-                <ChevronDown :size="16" :stroke-width="1.8" aria-hidden="true" />
-              </span>
-            </label>
-
-            <label class="audit-field" for="audit-window">
-              <span class="audit-field__label">Preferred window</span>
-              <span class="audit-field__select">
-                <select id="audit-window" v-model="form.window" class="audit-field__control">
-                  <option v-for="window in windowOptions" :key="window" :value="window">
-                    {{ window }}
-                  </option>
-                </select>
-                <ChevronDown :size="16" :stroke-width="1.8" aria-hidden="true" />
-              </span>
-            </label>
-          </div>
-
-          <label class="audit-field" :class="{ 'has-error': errors.message }" for="audit-message">
-            <span class="audit-field__label">What should we look at?</span>
-            <textarea
-              id="audit-message"
-              v-model.trim="form.message"
-              class="audit-field__control audit-field__control--area"
-              name="message"
-              rows="3"
-              placeholder="Cloud accounts, identity providers, endpoints, compliance target…"
-              :aria-invalid="Boolean(errors.message)"
+            <FieldText
+              id="audit-name"
+              v-model="form.name"
+              label="Full name"
+              name="name"
+              autocomplete="name"
+              placeholder="Jordan Lee"
+              :error="errors.name"
             />
-            <span v-if="errors.message" class="audit-field__error" role="alert">
-              {{ errors.message }}
-            </span>
-          </label>
+            <FieldText
+              id="audit-email"
+              v-model="form.email"
+              label="Work email"
+              type="email"
+              name="email"
+              autocomplete="email"
+              placeholder="jordan@company.com"
+              :error="errors.email"
+            />
+          </div>
+
+          <div class="audit-form__row">
+            <FieldText
+              id="audit-company"
+              v-model="form.company"
+              label="Company"
+              name="organization"
+              autocomplete="organization"
+              placeholder="Northstar Bank"
+              :error="errors.company"
+            />
+            <FieldSelect
+              id="audit-team-size"
+              v-model="form.teamSize"
+              label="Security team size"
+              :options="teamSizeOptions"
+            />
+          </div>
+
+          <div class="audit-form__row">
+            <FieldSelect
+              id="audit-compliance"
+              v-model="form.complianceTarget"
+              label="Compliance target"
+              :options="complianceOptions"
+            />
+            <FieldSelect
+              id="audit-window"
+              v-model="form.window"
+              label="Preferred window"
+              :options="windowOptions"
+            />
+          </div>
+
+          <FieldTextarea
+            id="audit-message"
+            v-model="form.message"
+            label="What should we look at?"
+            name="message"
+            :rows="3"
+            placeholder="Cloud accounts, identity providers, endpoints, compliance target…"
+            :error="errors.message"
+          />
         </div>
 
         <div class="audit-form__honeypot" aria-hidden="true">
           <label for="audit-website">Website</label>
-          <input id="audit-website" v-model="form.website" type="text" name="website" tabindex="-1" autocomplete="off" />
+          <input
+            id="audit-website"
+            v-model="form.website"
+            type="text"
+            name="website"
+            tabindex="-1"
+            autocomplete="off"
+          />
         </div>
 
-        <label class="audit-form__consent" :class="{ 'has-error': errors.consent }">
-          <input v-model="form.consent" class="audit-form__checkbox" type="checkbox" name="consent" />
-          <span>I agree to be contacted about this request. Data stays with the Corvus team.</span>
-        </label>
-        <p v-if="errors.consent" class="audit-field__error" role="alert">{{ errors.consent }}</p>
+        <ControlCheckbox
+          id="audit-consent"
+          v-model="form.consent"
+          label="I agree to be contacted about this request. Data stays with the Corvus team."
+          name="consent"
+          :error="errors.consent"
+        />
 
         <p v-if="formError" class="audit-form__error" role="alert">{{ formError }}</p>
 
@@ -349,116 +320,12 @@ async function submit() {
   gap: 16px;
 }
 
-.audit-field {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.audit-field__label {
-  color: #3f3f3f;
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 16px;
-}
-
-.audit-field__control {
-  width: 100%;
-  height: 50px;
-  padding: 0 16px;
-  border: 1px solid var(--neutral-200);
-  border-radius: 14px;
-  background: var(--paper-100);
-  color: var(--ink-900);
-  font: inherit;
-  font-size: 15px;
-  line-height: 20px;
-  transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-.audit-field__control::placeholder {
-  color: var(--neutral-600);
-  opacity: 1;
-}
-
-.audit-field__control:focus {
-  outline: none;
-  border-color: var(--accent-500);
-  box-shadow: 0 0 0 3px rgba(255, 90, 42, 0.14);
-}
-
-.audit-field.has-error .audit-field__control {
-  border-color: var(--accent-700);
-  box-shadow: 0 0 0 3px rgba(194, 64, 28, 0.1);
-}
-
-.audit-field__select {
-  position: relative;
-  display: block;
-}
-
-.audit-field__select select {
-  appearance: none;
-  padding-right: 40px;
-  cursor: pointer;
-}
-
-.audit-field__select > svg {
-  position: absolute;
-  top: 50%;
-  right: 16px;
-  color: var(--neutral-600);
-  pointer-events: none;
-  transform: translateY(-50%);
-}
-
-.audit-field__control--area {
-  height: 112px;
-  min-height: 112px;
-  padding: 14px 16px;
-  line-height: 23px;
-  resize: vertical;
-}
-
-.audit-field__error {
-  margin-top: 2px;
-  color: var(--accent-700);
-  font-size: 12px;
-  line-height: 18px;
-}
-
 .audit-form__honeypot {
   position: absolute;
   left: -9999px;
   width: 1px;
   height: 1px;
   overflow: hidden;
-}
-
-.audit-form__consent {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  color: var(--neutral-600);
-  font-size: 12px;
-  line-height: 18px;
-  cursor: pointer;
-}
-
-.audit-form__checkbox {
-  width: 18px;
-  height: 18px;
-  flex: none;
-  margin: 0;
-  accent-color: var(--ink-900);
-  cursor: pointer;
-}
-
-.audit-form__consent.has-error {
-  color: var(--accent-700);
 }
 
 .audit-form__error {
