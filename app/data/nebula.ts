@@ -128,5 +128,5 @@ export const nebulaProductLinks = [
   { label: 'Platform', href: '/nebula#platform' },
   { label: 'Integrations', href: '/nebula#integrations' },
   { label: 'Security & trust', href: '/nebula#trust' },
-  { label: 'Book a demo', href: '/nebula#demo' }
+  { label: 'Book a demo', href: '/schedule-audit' }
 ]

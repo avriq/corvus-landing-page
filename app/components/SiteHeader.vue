@@ -2,28 +2,38 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { Menu, X } from 'lucide-vue-next'
 import { navLinks } from '~/data/landing'
-import { useAudit } from '~/composables/useAudit'
 
 const route = useRoute()
-const { openAudit } = useAudit()
 const scrolled = ref(false)
 const menuOpen = ref(false)
 const onHome = computed(() => route.path === '/')
 const isNebula = computed(() => route.path === '/nebula')
-const hasDarkHero = computed(() => onHome.value || isNebula.value)
+const isScheduleAudit = computed(() => route.path === '/schedule-audit')
+const hasDarkHero = computed(() => onHome.value || isNebula.value || isScheduleAudit.value)
 const solid = computed(() => scrolled.value || menuOpen.value || !hasDarkHero.value)
-const ctaLabel = computed(() => (isNebula.value ? 'Book a demo' : 'Get Template'))
-const ctaHref = computed(() => (isNebula.value ? undefined : hrefFor('#pricing')))
+const ctaLabel = computed(() =>
+  isNebula.value ? 'Book a demo' : isScheduleAudit.value ? 'Talk to an expert' : 'Get Template'
+)
+const ctaHref = computed(() => {
+  if (isScheduleAudit.value) return '#audit-form'
+  if (isNebula.value) return '/schedule-audit'
+  return hrefFor('#pricing')
+})
 
 function hrefFor(href: string) {
   return onHome.value || !href.startsWith('#') ? href : `/${href}`
 }
 
-function handleCta() {
-  if (isNebula.value) {
-    openAudit('Book a demo')
-    menuOpen.value = false
-  }
+function navHref(href: string, label: string) {
+  if (isScheduleAudit.value && label === 'Contact') return '#audit-form'
+  return hrefFor(href)
+}
+
+function isActive(label: string) {
+  return (
+    (isNebula.value && label === 'Product') ||
+    (isScheduleAudit.value && label === 'Contact')
+  )
 }
 
 function onScroll() {
@@ -68,8 +78,8 @@ onBeforeUnmount(() => {
             v-for="link in navLinks"
             :key="link.href"
             class="site-header__link"
-            :class="{ 'is-active': isNebula && link.label === 'Product' }"
-            :href="hrefFor(link.href)"
+            :class="{ 'is-active': isActive(link.label) }"
+            :href="navHref(link.href, link.label)"
           >
             {{ link.label }}
           </a>
@@ -79,7 +89,6 @@ onBeforeUnmount(() => {
             size="md"
             icon="chevron"
             :href="ctaHref"
-            @click="handleCta"
           />
         </nav>
 
@@ -102,8 +111,8 @@ onBeforeUnmount(() => {
             v-for="link in navLinks"
             :key="link.href"
             class="mobile-nav__link"
-            :class="{ 'is-active': isNebula && link.label === 'Product' }"
-            :href="hrefFor(link.href)"
+            :class="{ 'is-active': isActive(link.label) }"
+            :href="navHref(link.href, link.label)"
             @click="closeMenu"
           >
             {{ link.label }}
@@ -116,7 +125,7 @@ onBeforeUnmount(() => {
               size="md"
               icon="chevron"
               :href="ctaHref"
-              @click="handleCta(); closeMenu()"
+              @click="closeMenu"
             />
           </div>
         </nav>

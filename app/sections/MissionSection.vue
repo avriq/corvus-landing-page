@@ -1,7 +1,4 @@
 <script setup lang="ts">
-import { useAudit } from '~/composables/useAudit'
-
-const { openAudit } = useAudit()
 </script>
 
 <template>
@@ -28,7 +25,7 @@ const { openAudit } = useAudit()
           tone="light"
           size="lg"
           icon="chevron"
-          @click="openAudit()"
+          href="/schedule-audit"
         />
 
         <div class="mission__author">
