@@ -2,10 +2,8 @@
 import { ref } from 'vue'
 import { ArrowUpRight } from 'lucide-vue-next'
 import { productFaqs } from '~/data/nebula'
-import { useAudit } from '~/composables/useAudit'
 
 const openIndex = ref(0)
-const { openAudit } = useAudit()
 
 function toggle(index: number) {
   openIndex.value = openIndex.value === index ? -1 : index
@@ -29,10 +27,10 @@ function toggle(index: number) {
         </p>
         <p class="nfaq__support">
           Still evaluating?
-          <button type="button" class="nfaq__support-link" @click="openAudit('Talk to an architect')">
+          <NuxtLink class="nfaq__support-link" to="/schedule-audit">
             Talk to an architect
             <ArrowUpRight :size="15" :stroke-width="2" aria-hidden="true" />
-          </button>
+          </NuxtLink>
         </p>
       </div>
 

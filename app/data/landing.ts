@@ -89,7 +89,7 @@ export const navLinks: NavLink[] = [
   { label: 'Cases', href: '#cases' },
   { label: 'Product', href: '/nebula' },
   { label: 'Insights', href: '#insights' },
-  { label: 'Contact', href: '#contact' }
+  { label: 'Contact', href: '/schedule-audit' }
 ]
 
 export const stats: Stat[] = [
@@ -389,7 +389,7 @@ export const companyLinks: NavLink[] = [
   { label: 'Services', href: '#services' },
   { label: 'Cases', href: '#cases' },
   { label: 'Insights', href: '#insights' },
-  { label: 'Contact us', href: '#contact' }
+  { label: 'Contact us', href: '/schedule-audit' }
 ]
 
 export const legalLinks: NavLink[] = [

@@ -1,7 +1,4 @@
 <script setup lang="ts">
-import { useAudit } from '~/composables/useAudit'
-
-const { openAudit } = useAudit()
 </script>
 
 <template>
@@ -29,14 +26,14 @@ const { openAudit } = useAudit()
           tone="light"
           size="lg"
           icon="chevron"
-          @click="openAudit('Book a demo')"
+          href="/schedule-audit"
         />
         <SplitButton
           label="Talk to an expert"
           tone="outline"
           size="lg"
           icon="diagonal"
-          @click="openAudit('Talk to an expert')"
+          href="/schedule-audit"
         />
       </div>
       <p class="ncta__proof">

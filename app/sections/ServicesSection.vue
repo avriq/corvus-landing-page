@@ -21,7 +21,7 @@ import { services } from '~/data/landing'
             Our cybersecurity specialists combine advanced tooling, threat intelligence, and
             strategic expertise to defend critical infrastructure and sensitive digital assets.
           </p>
-          <SplitButton label="Work with us" tone="light" size="md" icon="chevron" href="#contact" />
+          <SplitButton label="Work with us" tone="light" size="md" icon="chevron" href="/schedule-audit" />
         </div>
 
         <div class="services__bento">

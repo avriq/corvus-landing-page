@@ -2,10 +2,8 @@
 import { ref } from 'vue'
 import { ArrowUpRight } from 'lucide-vue-next'
 import { faqs } from '~/data/landing'
-import { useAudit } from '~/composables/useAudit'
 
 const openIndex = ref(0)
-const { openAudit } = useAudit()
 
 function toggle(index: number) {
   openIndex.value = openIndex.value === index ? -1 : index
@@ -26,14 +24,10 @@ function toggle(index: number) {
         </p>
         <p class="faq__support">
           Still have a question?
-          <button
-            type="button"
-            class="faq__support-link"
-            @click="openAudit('Talk to an expert')"
-          >
+          <NuxtLink class="faq__support-link" to="/schedule-audit">
             Talk to an expert
             <ArrowUpRight :size="15" :stroke-width="2" aria-hidden="true" />
-          </button>
+          </NuxtLink>
         </p>
       </div>
 

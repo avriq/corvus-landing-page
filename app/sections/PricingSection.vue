@@ -1,17 +1,15 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { plans } from '~/data/landing'
-import { useAudit } from '~/composables/useAudit'
 
 const billing = ref<'annually' | 'monthly'>('annually')
-const { openAudit } = useAudit()
 
 function toggleBilling() {
   billing.value = billing.value === 'annually' ? 'monthly' : 'annually'
 }
 
 function handleAudit(planName: string) {
-  openAudit(`${planName} plan`)
+  navigateTo({ path: '/schedule-audit', query: { plan: planName } })
 }
 </script>
 

@@ -39,6 +39,7 @@ export default defineNuxtConfig({
   routeRules: {
     '/': { prerender: true },
     '/nebula': { prerender: true },
+    '/schedule-audit': { prerender: true },
     '/privacy': { prerender: true },
     '/terms': { prerender: true }
   },

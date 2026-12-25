@@ -6,5 +6,4 @@
     <NuxtPage />
   </main>
   <SiteFooter />
-  <AuditDialog />
 </template>

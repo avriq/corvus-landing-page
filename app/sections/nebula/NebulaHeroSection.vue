@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import { ArrowUpRight } from 'lucide-vue-next'
-import { useAudit } from '~/composables/useAudit'
 
-const { openAudit } = useAudit()
 const gridLines = [52.8, 66.7, 80.6, 94.4]
 </script>
 
@@ -39,7 +37,7 @@ const gridLines = [52.8, 66.7, 80.6, 94.4]
             tone="light"
             size="lg"
             icon="diagonal"
-            @click="openAudit('Book a demo')"
+            href="/schedule-audit"
           />
           <a class="nhero__link" href="#platform">
             Explore the platform

@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import { ArrowUpRight, Landmark } from 'lucide-vue-next'
-import { useAudit } from '~/composables/useAudit'
 
-const { openAudit } = useAudit()
 const gridLines = [57, 71.5, 86]
 </script>
 
@@ -41,7 +39,7 @@ const gridLines = [57, 71.5, 86]
           tone="light"
           size="lg"
           icon="chevron"
-          @click="openAudit()"
+          href="/schedule-audit"
         />
         <p class="status-chip">
           <span class="status-chip__dot" aria-hidden="true" />

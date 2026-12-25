@@ -1,8 +1,5 @@
 <script setup lang="ts">
 import { ArrowUpRight } from 'lucide-vue-next'
-import { useAudit } from '~/composables/useAudit'
-
-const { openAudit } = useAudit()
 </script>
 
 <template>
@@ -32,16 +29,12 @@ const { openAudit } = useAudit()
             tone="light"
             size="lg"
             icon="chevron"
-            @click="openAudit()"
+            href="/schedule-audit"
           />
-          <button
-            type="button"
-            class="cta__secondary"
-            @click="openAudit('Talk to an expert')"
-          >
+          <NuxtLink class="cta__secondary" to="/schedule-audit">
             Talk to an expert
             <ArrowUpRight :size="16" :stroke-width="2" aria-hidden="true" />
-          </button>
+          </NuxtLink>
           <p class="cta__promise">
             <span class="cta__promise-dot" aria-hidden="true" />
             Response within 15 minutes
