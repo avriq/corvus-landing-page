@@ -34,6 +34,7 @@ import { services } from '~/data/landing'
           >
             <ServiceCard
               :index="service.index"
+              :slug="service.slug"
               :title="service.title"
               :description="service.description"
             />

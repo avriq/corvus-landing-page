@@ -25,10 +25,11 @@ const icons = {
       </div>
 
       <div class="capabilities__grid">
-        <article
+        <NuxtLink
           v-for="(item, index) in capabilities"
           :key="item.index"
           class="capability-card"
+          :to="`/services/${item.slug}`"
           v-reveal="index * 70"
         >
           <span class="capability-card__rule" aria-hidden="true" />
@@ -38,7 +39,7 @@ const icons = {
           </div>
           <h3 class="capability-card__title">{{ item.title }}</h3>
           <p class="capability-card__desc">{{ item.description }}</p>
-        </article>
+        </NuxtLink>
       </div>
     </div>
   </section>

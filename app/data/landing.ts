@@ -18,12 +18,14 @@ export interface CaseStudy {
 
 export interface Service {
   index: string
+  slug: string
   title: string
   description: string
 }
 
 export interface Capability {
   index: string
+  slug: string
   title: string
   description: string
   icon: 'scan' | 'activity' | 'shield' | 'key'
@@ -134,16 +136,19 @@ export const cases: CaseStudy[] = [
 export const services: Service[] = [
   {
     index: '01 / CLOUD',
+    slug: 'penetration-testing',
     title: 'Building and Optimizing Cloud Security',
     description: 'Secure AWS, Azure, and hybrid environments.'
   },
   {
     index: '02 / SOC',
+    slug: 'security-monitoring',
     title: 'Managed Security Operations Center (SOC)',
     description: '24/7 monitoring, threat detection, and incident response.'
   },
   {
     index: '03 / THREAT',
+    slug: 'incident-response',
     title: 'Finding and Eliminating Threat Intelligence',
     description: 'Actionable insights on emerging risks and adversary activity.'
   }
@@ -152,24 +157,28 @@ export const services: Service[] = [
 export const capabilities: Capability[] = [
   {
     index: '01',
+    slug: 'penetration-testing',
     title: 'Penetration Testing',
     description: 'Identify vulnerabilities before attackers do.',
     icon: 'scan'
   },
   {
     index: '02',
+    slug: 'security-monitoring',
     title: 'Security Monitoring',
     description: 'Continuous visibility across networks and infrastructure.',
     icon: 'activity'
   },
   {
     index: '03',
+    slug: 'incident-response',
     title: 'Incident Response',
     description: 'Rapid containment and recovery from cyber events.',
     icon: 'shield'
   },
   {
     index: '04',
+    slug: 'compliance-governance',
     title: 'Compliance & Governance',
     description: 'Navigate complex regulatory requirements with confidence.',
     icon: 'key'

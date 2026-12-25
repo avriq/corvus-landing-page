@@ -3,6 +3,7 @@ import { ShieldCheck } from 'lucide-vue-next'
 
 defineProps<{
   index: string
+  slug: string
   title: string
   description: string
 }>()
@@ -15,7 +16,9 @@ defineProps<{
     </span>
     <div class="service-card__copy">
       <p class="service-card__index">{{ index }}</p>
-      <h3 class="service-card__title">{{ title }}</h3>
+      <h3 class="service-card__title">
+        <NuxtLink :to="`/services/${slug}`">{{ title }}</NuxtLink>
+      </h3>
       <p class="service-card__desc">{{ description }}</p>
     </div>
   </article>
@@ -71,6 +74,12 @@ defineProps<{
   line-height: 26px;
 }
 
+.service-card__title a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
 .service-card__desc {
   color: #9c9c9c;
   font-size: 14px;
@@ -82,6 +91,10 @@ defineProps<{
     background: #1b1b1b;
     border-color: #3a3a3a;
     transform: translateY(-3px);
+  }
+
+  .service-card__title a:hover {
+    color: var(--accent-500);
   }
 }
 </style>
