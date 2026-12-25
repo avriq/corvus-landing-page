@@ -15,15 +15,16 @@ import { cases } from '~/data/landing'
           critical industries.
         </h2>
         <div class="section-head__action">
-          <SplitButton label="View all cases" tone="dark" size="md" href="#cases" />
+          <SplitButton label="View all cases" tone="dark" size="md" href="/cases" />
         </div>
       </div>
 
       <div class="cases__grid">
-        <article
+        <NuxtLink
           v-for="(item, index) in cases"
           :key="item.slug"
           class="case-card"
+          :to="`/cases/${item.slug}`"
           v-reveal="index * 80"
         >
           <CaseArt :variant="item.variant" :meta="item.meta" />
@@ -31,7 +32,7 @@ import { cases } from '~/data/landing'
             <h3 class="case-card__title">{{ item.title }}</h3>
             <p class="case-card__desc">{{ item.description }}</p>
           </div>
-        </article>
+        </NuxtLink>
       </div>
     </div>
   </section>

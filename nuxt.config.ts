@@ -40,6 +40,10 @@ export default defineNuxtConfig({
     '/': { prerender: true },
     '/nebula': { prerender: true },
     '/schedule-audit': { prerender: true },
+    '/cases': { prerender: true },
+    '/cases/global-banking-infrastructure-security': { prerender: true },
+    '/cases/healthcare-data-compliance': { prerender: true },
+    '/cases/cloud-infrastructure-hardening': { prerender: true },
     '/privacy': { prerender: true },
     '/terms': { prerender: true }
   },
