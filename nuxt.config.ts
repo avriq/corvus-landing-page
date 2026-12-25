@@ -44,6 +44,10 @@ export default defineNuxtConfig({
     '/cases/global-banking-infrastructure-security': { prerender: true },
     '/cases/healthcare-data-compliance': { prerender: true },
     '/cases/cloud-infrastructure-hardening': { prerender: true },
+    '/services/penetration-testing': { prerender: true },
+    '/services/security-monitoring': { prerender: true },
+    '/services/incident-response': { prerender: true },
+    '/services/compliance-governance': { prerender: true },
     '/privacy': { prerender: true },
     '/terms': { prerender: true }
   },
