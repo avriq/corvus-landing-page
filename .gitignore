@@ -1,0 +1,56 @@
+# Nuxt
+.nuxt
+.output
+.data
+.nitro
+.cache
+dist
+
+# Dependencies
+node_modules
+.pnpm-store
+
+# Environment
+.env
+.env.*
+!.env.example
+*.local
+
+# Credentials and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+
+# Logs
+*.log
+*-debug.log*
+
+# Coverage and build caches
+coverage
+.nyc_output
+*.tsbuildinfo
+.turbo
+
+# Hosting / deployment
+.vercel
+.netlify
+.wrangler
+.firebase
+
+# Editor / OS
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+.idea
+.vscode/*
+!.vscode/extensions.json
+.fleet
+.zed
+.opencode
+.claude
+.cursor
+.windsurf
+.aider*
