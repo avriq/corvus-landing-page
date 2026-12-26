@@ -17,7 +17,7 @@ import { insights } from '~/data/landing'
         </h2>
 
         <div class="insights__action">
-          <SplitButton label="View all insights" tone="dark" size="md" href="#insights" />
+          <SplitButton label="View all insights" tone="dark" size="md" href="/insights" />
         </div>
       </div>
 

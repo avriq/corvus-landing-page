@@ -48,6 +48,8 @@ export default defineNuxtConfig({
     '/services/security-monitoring': { prerender: true },
     '/services/incident-response': { prerender: true },
     '/services/compliance-governance': { prerender: true },
+    '/about': { prerender: true },
+    '/insights': { prerender: true },
     '/trust': { prerender: true },
     '/privacy': { prerender: true },
     '/terms': { prerender: true }

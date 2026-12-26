@@ -14,6 +14,10 @@ const isCaseDetail = computed(
 )
 const isServiceDetail = computed(() => route.path.startsWith('/services/'))
 const isTrustPage = computed(() => route.path === '/trust')
+const isAboutPage = computed(() => route.path === '/about')
+const isInsightsPage = computed(
+  () => route.path === '/insights' || route.path.startsWith('/insights/')
+)
 const hasDarkHero = computed(
   () =>
     onHome.value ||
@@ -21,7 +25,9 @@ const hasDarkHero = computed(
     isScheduleAudit.value ||
     isCaseDetail.value ||
     isServiceDetail.value ||
-    isTrustPage.value
+    isTrustPage.value ||
+    isAboutPage.value ||
+    isInsightsPage.value
 )
 const solid = computed(() => scrolled.value || menuOpen.value || !hasDarkHero.value)
 const ctaLabel = computed(() => {
@@ -30,7 +36,9 @@ const ctaLabel = computed(() => {
     isScheduleAudit.value ||
     isCaseDetail.value ||
     isServiceDetail.value ||
-    isTrustPage.value
+    isTrustPage.value ||
+    isAboutPage.value ||
+    isInsightsPage.value
   ) {
     return 'Talk to an expert'
   }
@@ -42,7 +50,9 @@ const ctaHref = computed(() => {
     isNebula.value ||
     isCaseDetail.value ||
     isServiceDetail.value ||
-    isTrustPage.value
+    isTrustPage.value ||
+    isAboutPage.value ||
+    isInsightsPage.value
   ) {
     return '/schedule-audit'
   }
@@ -56,6 +66,8 @@ function hrefFor(href: string) {
 function navHref(href: string, label: string) {
   if (isScheduleAudit.value && label === 'Contact') return '#audit-form'
   if (isCaseDetail.value && label === 'Cases') return '/cases'
+  if (isAboutPage.value && label === 'About') return '/about'
+  if (isInsightsPage.value && label === 'Insights') return '/insights'
   return hrefFor(href)
 }
 
@@ -63,7 +75,9 @@ function isActive(label: string) {
   return (
     (isNebula.value && label === 'Product') ||
     (isScheduleAudit.value && label === 'Contact') ||
-    (isCaseDetail.value && label === 'Cases')
+    (isCaseDetail.value && label === 'Cases') ||
+    (isAboutPage.value && label === 'About') ||
+    (isInsightsPage.value && label === 'Insights')
   )
 }
 
