@@ -395,7 +395,7 @@ export const faqs: Faq[] = [
 
 export const companyLinks: NavLink[] = [
   { label: 'About us', href: '/about' },
-  { label: 'Services', href: '#services' },
+  { label: 'Services', href: '/services' },
   { label: 'Cases', href: '/cases' },
   { label: 'Insights', href: '/insights' },
   { label: 'Contact us', href: '/schedule-audit' }

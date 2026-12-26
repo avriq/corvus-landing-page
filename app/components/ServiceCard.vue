@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ShieldCheck } from 'lucide-vue-next'
+import { ArrowUpRight, ShieldCheck } from 'lucide-vue-next'
 
 defineProps<{
   index: string
@@ -10,18 +10,20 @@ defineProps<{
 </script>
 
 <template>
-  <article class="service-card">
+  <NuxtLink class="service-card" :to="`/services/${slug}`" :aria-label="`Explore ${title}`">
     <span class="service-card__icon" aria-hidden="true">
       <ShieldCheck :size="26" :stroke-width="1.7" />
     </span>
     <div class="service-card__copy">
       <p class="service-card__index">{{ index }}</p>
-      <h3 class="service-card__title">
-        <NuxtLink :to="`/services/${slug}`">{{ title }}</NuxtLink>
-      </h3>
+      <h3 class="service-card__title">{{ title }}</h3>
       <p class="service-card__desc">{{ description }}</p>
+      <span class="service-card__link">
+        Explore service
+        <ArrowUpRight :size="15" :stroke-width="1.8" aria-hidden="true" />
+      </span>
     </div>
-  </article>
+  </NuxtLink>
 </template>
 
 <style scoped>
@@ -35,6 +37,8 @@ defineProps<{
   border: 1px solid var(--line-dark);
   border-radius: var(--radius-xl);
   background: var(--ink-700);
+  color: inherit;
+  text-decoration: none;
   transition:
     border-color 0.3s ease,
     background-color 0.3s ease,
@@ -86,6 +90,20 @@ defineProps<{
   line-height: 21px;
 }
 
+.service-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent-500);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+.service-card__link svg {
+  transition: transform 0.24s var(--ease-out);
+}
+
 @media (hover: hover) {
   .service-card:hover {
     background: #1b1b1b;
@@ -93,8 +111,8 @@ defineProps<{
     transform: translateY(-3px);
   }
 
-  .service-card__title a:hover {
-    color: var(--accent-500);
+  .service-card:hover .service-card__link svg {
+    transform: translate(2px, -2px);
   }
 }
 </style>

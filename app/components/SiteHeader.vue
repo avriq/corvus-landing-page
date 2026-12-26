@@ -12,7 +12,9 @@ const isScheduleAudit = computed(() => route.path === '/schedule-audit')
 const isCaseDetail = computed(
   () => route.path === '/cases' || route.path.startsWith('/cases/')
 )
-const isServiceDetail = computed(() => route.path.startsWith('/services/'))
+const isServiceDetail = computed(
+  () => route.path === '/services' || route.path.startsWith('/services/')
+)
 const isTrustPage = computed(() => route.path === '/trust')
 const isAboutPage = computed(() => route.path === '/about')
 const isInsightsPage = computed(
