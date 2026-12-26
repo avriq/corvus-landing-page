@@ -22,8 +22,8 @@ const columns = computed<FooterColumn[]>(() => {
         id: 'footer-legal',
         title: 'Legal & Trust',
         links: [
-          { label: 'Trust Center', href: '/privacy#trust' },
-          { label: 'Responsible Disclosure', href: '/privacy#disclosure' },
+          { label: 'Trust Center', href: '/trust' },
+          { label: 'Responsible Disclosure', href: '/trust#disclosure' },
           { label: 'Privacy Policy', href: '/privacy' },
           { label: 'Terms & Conditions', href: '/terms' },
           { label: 'System status', href: '/privacy#trust' }

@@ -13,25 +13,37 @@ const isCaseDetail = computed(
   () => route.path === '/cases' || route.path.startsWith('/cases/')
 )
 const isServiceDetail = computed(() => route.path.startsWith('/services/'))
+const isTrustPage = computed(() => route.path === '/trust')
 const hasDarkHero = computed(
   () =>
     onHome.value ||
     isNebula.value ||
     isScheduleAudit.value ||
     isCaseDetail.value ||
-    isServiceDetail.value
+    isServiceDetail.value ||
+    isTrustPage.value
 )
 const solid = computed(() => scrolled.value || menuOpen.value || !hasDarkHero.value)
 const ctaLabel = computed(() => {
   if (isNebula.value) return 'Book a demo'
-  if (isScheduleAudit.value || isCaseDetail.value || isServiceDetail.value) {
+  if (
+    isScheduleAudit.value ||
+    isCaseDetail.value ||
+    isServiceDetail.value ||
+    isTrustPage.value
+  ) {
     return 'Talk to an expert'
   }
   return 'Get Template'
 })
 const ctaHref = computed(() => {
   if (isScheduleAudit.value) return '#audit-form'
-  if (isNebula.value || isCaseDetail.value || isServiceDetail.value) {
+  if (
+    isNebula.value ||
+    isCaseDetail.value ||
+    isServiceDetail.value ||
+    isTrustPage.value
+  ) {
     return '/schedule-audit'
   }
   return hrefFor('#pricing')
