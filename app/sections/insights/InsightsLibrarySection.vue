@@ -49,10 +49,11 @@ const totalCount = String(insightArticles.length).padStart(2, '0')
       </div>
 
       <div class="insights-library__grid">
-        <article
+        <NuxtLink
           v-for="article in filtered"
           :key="article.slug"
           class="insight-article-card"
+          :to="`/insights/${article.slug}`"
         >
           <InsightCover
             :tag="article.tag"
@@ -73,7 +74,7 @@ const totalCount = String(insightArticles.length).padStart(2, '0')
               <ArrowUpRight :size="15" :stroke-width="2" aria-hidden="true" />
             </span>
           </div>
-        </article>
+        </NuxtLink>
       </div>
     </div>
   </section>
@@ -163,6 +164,8 @@ const totalCount = String(insightArticles.length).padStart(2, '0')
   padding: 10px;
   border-radius: var(--radius-2xl);
   background: var(--paper-50);
+  color: inherit;
+  text-decoration: none;
   transition:
     transform 0.35s var(--ease-out),
     box-shadow 0.35s var(--ease-out);

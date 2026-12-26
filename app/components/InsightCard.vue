@@ -7,19 +7,21 @@ defineProps<{
 </script>
 
 <template>
-  <article class="insight-card">
+  <NuxtLink class="insight-card" :to="`/insights/${item.slug}`">
     <InsightArt :variant="item.variant" :tag="item.tag" />
     <div class="insight-card__meta">
       <h3 class="insight-card__title">{{ item.title }}</h3>
       <p class="insight-card__desc">{{ item.description }}</p>
     </div>
-  </article>
+  </NuxtLink>
 </template>
 
 <style scoped>
 .insight-card {
   display: flex;
   flex-direction: column;
+  color: inherit;
+  text-decoration: none;
   transition: transform 0.35s var(--ease-out);
 }
 
