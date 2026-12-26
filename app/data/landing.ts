@@ -404,8 +404,8 @@ export const companyLinks: NavLink[] = [
 export const legalLinks: NavLink[] = [
   { label: 'Terms & Conditions', href: '/terms' },
   { label: 'Privacy Policy', href: '/privacy' },
-  { label: 'Responsible Disclosure', href: '/privacy#disclosure' },
-  { label: 'Trust Center', href: '/privacy#trust' }
+  { label: 'Responsible Disclosure', href: '/trust#disclosure' },
+  { label: 'Trust Center', href: '/trust' }
 ]
 
 export const socialLinks: NavLink[] = [
