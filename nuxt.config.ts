@@ -1,10 +1,10 @@
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: false },
-  css: ['~/assets/css/main.css'],
+  css: ['~/assets/css/main.css', '~/assets/css/themes.css', '~/assets/css/docs.css'],
   app: {
     head: {
-      htmlAttrs: { lang: 'en' },
+      htmlAttrs: { lang: 'en', 'data-theme': 'cybersecurity' },
       title: 'Corvus® — Enterprise Cybersecurity',
       meta: [
         {
@@ -34,7 +34,11 @@ export default defineNuxtConfig({
   runtimeConfig: {
     // Server-only. Set NUXT_AUDIT_WEBHOOK_URL to forward audit requests.
     auditWebhookUrl: '',
-    auditWebhookSecret: ''
+    auditWebhookSecret: '',
+    public: {
+      siteUrl: 'https://corvus-sand.vercel.app',
+      siteName: 'Corvus'
+    }
   },
   routeRules: {
     '/': { prerender: true },
@@ -50,6 +54,10 @@ export default defineNuxtConfig({
     '/services/incident-response': { prerender: true },
     '/services/compliance-governance': { prerender: true },
     '/about': { prerender: true },
+    '/documentation': { prerender: true },
+    '/documentation/foundations': { prerender: true },
+    '/documentation/ui-kit': { prerender: true },
+
     '/careers': { prerender: true },
     '/insights': { prerender: true },
     '/insights/ransomware-resilience-2024': { prerender: true },
@@ -60,7 +68,10 @@ export default defineNuxtConfig({
     '/insights/audit-ready-every-day': { prerender: true },
     '/trust': { prerender: true },
     '/privacy': { prerender: true },
-    '/terms': { prerender: true }
+    '/terms': { prerender: true },
+    '/robots.txt': { prerender: true },
+    '/sitemap.xml': { prerender: true },
+    '/llms.txt': { prerender: true }
   },
   typescript: {
     strict: true

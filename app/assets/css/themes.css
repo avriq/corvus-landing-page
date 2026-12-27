@@ -1,0 +1,405 @@
+/*
+ * Corvus template theme presets.
+ *
+ * Switch presets by setting app.head.htmlAttrs['data-theme'] in nuxt.config.ts:
+ *   htmlAttrs: { lang: 'en', 'data-theme': 'health' }
+ *
+ * Default preset: cybersecurity (defined in main.css :root).
+ * Available presets:
+ *   cybersecurity, saas-tech, health, insurance, real-estate, construction,
+ *   non-profit, auto-garage, education, psychology, finance-legal,
+ *   hospitality, wellness-beauty, creative-agency, logistics, agriculture
+ *
+ * Every preset overrides the same token contract. Components should use the
+ * CSS variables below instead of hard-coded brand colors.
+ */
+
+:root[data-theme='saas-tech'] {
+  --ink-950: #080b18;
+  --ink-900: #0d1326;
+  --ink-800: #121b36;
+  --ink-700: #182446;
+  --ink-600: #1f2e57;
+  --ink-500: #2a3d72;
+  --line-dark: #344a86;
+  --neutral-600: #5f6b8a;
+  --neutral-500: #7c87a3;
+  --neutral-400: #99a3bb;
+  --neutral-300: #b7bfd2;
+  --neutral-200: #d8dce8;
+  --neutral-100: #e9ecf4;
+  --paper-100: #f5f7fc;
+  --paper-50: #ffffff;
+  --accent-500: #4f7cff;
+  --accent-600: #3f66e0;
+  --accent-700: #3052ba;
+  --accent-glow: #7ea3ff;
+  --accent-soft: #eaf0ff;
+  --accent-soft-text: #c9d8ff;
+  --accent-contrast: #ffffff;
+  --success: #35d0a5;
+}
+
+:root[data-theme='health'] {
+  --ink-950: #07191d;
+  --ink-900: #0b252b;
+  --ink-800: #0f3038;
+  --ink-700: #123a44;
+  --ink-600: #164650;
+  --ink-500: #1c5560;
+  --line-dark: #235f6b;
+  --neutral-600: #5d767c;
+  --neutral-500: #7b9297;
+  --neutral-400: #9aadb1;
+  --neutral-300: #b8c7ca;
+  --neutral-200: #d7e2e4;
+  --neutral-100: #e8f0f1;
+  --paper-100: #f4faf9;
+  --paper-50: #ffffff;
+  --accent-500: #0e9f8e;
+  --accent-600: #0b887a;
+  --accent-700: #086e63;
+  --accent-glow: #4fd1c2;
+  --accent-soft: #e5f8f5;
+  --accent-soft-text: #b8f0e8;
+  --accent-contrast: #04211d;
+  --success: #2fbf71;
+}
+
+:root[data-theme='insurance'] {
+  --ink-950: #07111f;
+  --ink-900: #0b1a30;
+  --ink-800: #0f2745;
+  --ink-700: #143356;
+  --ink-600: #19426b;
+  --ink-500: #225580;
+  --line-dark: #2b618a;
+  --neutral-600: #5f6b7a;
+  --neutral-500: #7d8795;
+  --neutral-400: #9ba3ae;
+  --neutral-300: #b9c0c8;
+  --neutral-200: #d8dce1;
+  --neutral-100: #e9ecef;
+  --paper-100: #f4f6f9;
+  --paper-50: #ffffff;
+  --accent-500: #c9a227;
+  --accent-600: #b08b1d;
+  --accent-700: #937216;
+  --accent-glow: #e8c35a;
+  --accent-soft: #fbf4df;
+  --accent-soft-text: #f3dfa6;
+  --accent-contrast: #171105;
+  --success: #3fb27f;
+}
+
+:root[data-theme='real-estate'] {
+  --ink-950: #14120f;
+  --ink-900: #1c1915;
+  --ink-800: #26221c;
+  --ink-700: #302b23;
+  --ink-600: #3c362c;
+  --ink-500: #4d4538;
+  --line-dark: #5a5041;
+  --neutral-600: #6f6658;
+  --neutral-500: #8c8272;
+  --neutral-400: #a99f8f;
+  --neutral-300: #c5bdaf;
+  --neutral-200: #e3ddd2;
+  --neutral-100: #f1ece4;
+  --paper-100: #faf7f1;
+  --paper-50: #ffffff;
+  --accent-500: #2f6b4f;
+  --accent-600: #275a42;
+  --accent-700: #1e4734;
+  --accent-glow: #63a37e;
+  --accent-soft: #eaf4ee;
+  --accent-soft-text: #c1e2ce;
+  --accent-contrast: #ffffff;
+  --success: #4bb07a;
+}
+
+:root[data-theme='construction'] {
+  --ink-950: #101214;
+  --ink-900: #181b1e;
+  --ink-800: #202428;
+  --ink-700: #282d32;
+  --ink-600: #31373d;
+  --ink-500: #3f464e;
+  --line-dark: #4c555f;
+  --neutral-600: #687279;
+  --neutral-500: #858e95;
+  --neutral-400: #a2aab0;
+  --neutral-300: #c0c6ca;
+  --neutral-200: #dee2e5;
+  --neutral-100: #edeff1;
+  --paper-100: #f5f5f2;
+  --paper-50: #ffffff;
+  --accent-500: #f2a900;
+  --accent-600: #d69200;
+  --accent-700: #b97b00;
+  --accent-glow: #ffc94d;
+  --accent-soft: #fff4d6;
+  --accent-soft-text: #ffe3a3;
+  --accent-contrast: #171204;
+  --success: #58b86a;
+}
+
+:root[data-theme='non-profit'] {
+  --ink-950: #101812;
+  --ink-900: #17231b;
+  --ink-800: #1f2f24;
+  --ink-700: #263a2d;
+  --ink-600: #2f4637;
+  --ink-500: #3b5745;
+  --line-dark: #466453;
+  --neutral-600: #667069;
+  --neutral-500: #858c86;
+  --neutral-400: #a3a9a4;
+  --neutral-300: #c2c6c2;
+  --neutral-200: #e0e2df;
+  --neutral-100: #eef0ee;
+  --paper-100: #f8f6f0;
+  --paper-50: #ffffff;
+  --accent-500: #d9624a;
+  --accent-600: #c24e37;
+  --accent-700: #a13f2c;
+  --accent-glow: #f08d76;
+  --accent-soft: #fdefe9;
+  --accent-soft-text: #f8c9bb;
+  --accent-contrast: #1a0b07;
+  --success: #5cae72;
+}
+
+:root[data-theme='auto-garage'] {
+  --ink-950: #0c0d0f;
+  --ink-900: #121416;
+  --ink-800: #191c1f;
+  --ink-700: #202428;
+  --ink-600: #282d32;
+  --ink-500: #343a40;
+  --line-dark: #424a52;
+  --neutral-600: #656d74;
+  --neutral-500: #818990;
+  --neutral-400: #9da4aa;
+  --neutral-300: #bac0c5;
+  --neutral-200: #d9dde0;
+  --neutral-100: #ebeef0;
+  --paper-100: #f4f4f3;
+  --paper-50: #ffffff;
+  --accent-500: #e03e2f;
+  --accent-600: #c43225;
+  --accent-700: #a3271c;
+  --accent-glow: #ff6a57;
+  --accent-soft: #fdece9;
+  --accent-soft-text: #f7c0b9;
+  --accent-contrast: #ffffff;
+  --success: #4fbf7a;
+}
+
+:root[data-theme='education'] {
+  --ink-950: #111224;
+  --ink-900: #181a33;
+  --ink-800: #202342;
+  --ink-700: #282c52;
+  --ink-600: #333865;
+  --ink-500: #444b82;
+  --line-dark: #525a94;
+  --neutral-600: #656985;
+  --neutral-500: #8185a0;
+  --neutral-400: #9ea2b9;
+  --neutral-300: #bdc0d2;
+  --neutral-200: #dcdee8;
+  --neutral-100: #edeef4;
+  --paper-100: #f7f7fb;
+  --paper-50: #ffffff;
+  --accent-500: #f2b705;
+  --accent-600: #d99f00;
+  --accent-700: #b98400;
+  --accent-glow: #ffd447;
+  --accent-soft: #fff5d6;
+  --accent-soft-text: #ffe49b;
+  --accent-contrast: #1b1502;
+  --success: #4fbf8b;
+}
+
+:root[data-theme='psychology'] {
+  --ink-950: #151326;
+  --ink-900: #1e1b33;
+  --ink-800: #282442;
+  --ink-700: #312c52;
+  --ink-600: #3d3765;
+  --ink-500: #4f4880;
+  --line-dark: #5e5694;
+  --neutral-600: #6a6780;
+  --neutral-500: #85819b;
+  --neutral-400: #a09cb4;
+  --neutral-300: #bcb9cd;
+  --neutral-200: #dbd9e8;
+  --neutral-100: #eeedf5;
+  --paper-100: #f7f5fb;
+  --paper-50: #ffffff;
+  --accent-500: #7c6bb8;
+  --accent-600: #6958a3;
+  --accent-700: #55448a;
+  --accent-glow: #a897e0;
+  --accent-soft: #f0edfa;
+  --accent-soft-text: #d7cdf3;
+  --accent-contrast: #ffffff;
+  --success: #5fbf9a;
+}
+
+:root[data-theme='finance-legal'] {
+  --ink-950: #0f1114;
+  --ink-900: #16191d;
+  --ink-800: #1d2227;
+  --ink-700: #252b31;
+  --ink-600: #2e363e;
+  --ink-500: #3b454f;
+  --line-dark: #495561;
+  --neutral-600: #646d76;
+  --neutral-500: #808891;
+  --neutral-400: #9ca3ab;
+  --neutral-300: #b9bfc5;
+  --neutral-200: #d8dce0;
+  --neutral-100: #eaedef;
+  --paper-100: #f5f5f3;
+  --paper-50: #ffffff;
+  --accent-500: #b58b3a;
+  --accent-600: #9d762d;
+  --accent-700: #826021;
+  --accent-glow: #d6b168;
+  --accent-soft: #f7f0e1;
+  --accent-soft-text: #e8d4aa;
+  --accent-contrast: #161006;
+  --success: #4caf7d;
+}
+
+:root[data-theme='hospitality'] {
+  --ink-950: #1a1210;
+  --ink-900: #241815;
+  --ink-800: #30201b;
+  --ink-700: #3b2821;
+  --ink-600: #493329;
+  --ink-500: #5c4135;
+  --line-dark: #6e4f42;
+  --neutral-600: #6f625b;
+  --neutral-500: #8a7b72;
+  --neutral-400: #a6978d;
+  --neutral-300: #c1b6ad;
+  --neutral-200: #ded8d2;
+  --neutral-100: #f0ece8;
+  --paper-100: #fbf5ef;
+  --paper-50: #ffffff;
+  --accent-500: #c75b39;
+  --accent-600: #ad4b2d;
+  --accent-700: #8e3b22;
+  --accent-glow: #e98a67;
+  --accent-soft: #fbece4;
+  --accent-soft-text: #f4c5b3;
+  --accent-contrast: #ffffff;
+  --success: #63a86b;
+}
+
+:root[data-theme='wellness-beauty'] {
+  --ink-950: #1a1218;
+  --ink-900: #251821;
+  --ink-800: #32202b;
+  --ink-700: #3e2836;
+  --ink-600: #4d3342;
+  --ink-500: #614356;
+  --line-dark: #735366;
+  --neutral-600: #6f6870;
+  --neutral-500: #8a828b;
+  --neutral-400: #a59ea6;
+  --neutral-300: #c0bac1;
+  --neutral-200: #dedadf;
+  --neutral-100: #efedf1;
+  --paper-100: #faf6f8;
+  --paper-50: #ffffff;
+  --accent-500: #c96a8b;
+  --accent-600: #b35577;
+  --accent-700: #934161;
+  --accent-glow: #e99ab4;
+  --accent-soft: #fbebf0;
+  --accent-soft-text: #f3c3d3;
+  --accent-contrast: #ffffff;
+  --success: #63b88a;
+}
+
+:root[data-theme='creative-agency'] {
+  --ink-950: #0d0b14;
+  --ink-900: #15111f;
+  --ink-800: #1e182d;
+  --ink-700: #281f3c;
+  --ink-600: #34294b;
+  --ink-500: #463861;
+  --line-dark: #564676;
+  --neutral-600: #69637b;
+  --neutral-500: #858096;
+  --neutral-400: #a09caf;
+  --neutral-300: #bcb9c8;
+  --neutral-200: #dcd9e3;
+  --neutral-100: #eeeaf3;
+  --paper-100: #f7f4fb;
+  --paper-50: #ffffff;
+  --accent-500: #9b5cff;
+  --accent-600: #8448e0;
+  --accent-700: #6d38be;
+  --accent-glow: #c39bff;
+  --accent-soft: #f1eaff;
+  --accent-soft-text: #dcc7ff;
+  --accent-contrast: #ffffff;
+  --success: #64e3a2;
+}
+
+:root[data-theme='logistics'] {
+  --ink-950: #08111c;
+  --ink-900: #0c1b2c;
+  --ink-800: #11263c;
+  --ink-700: #16314c;
+  --ink-600: #1c3e60;
+  --ink-500: #264f78;
+  --line-dark: #326089;
+  --neutral-600: #606d7c;
+  --neutral-500: #7c8896;
+  --neutral-400: #98a4b0;
+  --neutral-300: #b6bfc9;
+  --neutral-200: #d7dce1;
+  --neutral-100: #e9edf0;
+  --paper-100: #f4f7fa;
+  --paper-50: #ffffff;
+  --accent-500: #2c7be5;
+  --accent-600: #2267c7;
+  --accent-700: #1a53a3;
+  --accent-glow: #6aa6ff;
+  --accent-soft: #e8f1fd;
+  --accent-soft-text: #bcd8fb;
+  --accent-contrast: #ffffff;
+  --success: #35b981;
+}
+
+:root[data-theme='agriculture'] {
+  --ink-950: #0f1711;
+  --ink-900: #162116;
+  --ink-800: #1e2d1f;
+  --ink-700: #263929;
+  --ink-600: #2f4733;
+  --ink-500: #3c5a41;
+  --line-dark: #496a4e;
+  --neutral-600: #657066;
+  --neutral-500: #818b82;
+  --neutral-400: #9ca59d;
+  --neutral-300: #b9c0b9;
+  --neutral-200: #d9ded9;
+  --neutral-100: #ecefec;
+  --paper-100: #f6f8f2;
+  --paper-50: #ffffff;
+  --accent-500: #6a9b2f;
+  --accent-600: #588326;
+  --accent-700: #46701c;
+  --accent-glow: #97c95b;
+  --accent-soft: #eff6e5;
+  --accent-soft-text: #d3e8b7;
+  --accent-contrast: #121806;
+  --success: #73c05a;
+}

@@ -18,6 +18,7 @@ const isServiceDetail = computed(
 const isTrustPage = computed(() => route.path === '/trust')
 const isAboutPage = computed(() => route.path === '/about')
 const isCareersPage = computed(() => route.path === '/careers')
+const isDocsPage = computed(() => route.path.startsWith('/documentation'))
 const isInsightsPage = computed(
   () => route.path === '/insights' || route.path.startsWith('/insights/')
 )
@@ -31,10 +32,12 @@ const hasDarkHero = computed(
     isTrustPage.value ||
     isAboutPage.value ||
     isCareersPage.value ||
-    isInsightsPage.value
+    isInsightsPage.value ||
+    isDocsPage.value
 )
 const solid = computed(() => scrolled.value || menuOpen.value || !hasDarkHero.value)
 const ctaLabel = computed(() => {
+  if (onHome.value) return 'See documentation'
   if (isNebula.value) return 'Book a demo'
   if (
     isScheduleAudit.value ||
@@ -43,13 +46,15 @@ const ctaLabel = computed(() => {
     isTrustPage.value ||
     isAboutPage.value ||
     isCareersPage.value ||
-    isInsightsPage.value
+    isInsightsPage.value ||
+    isDocsPage.value
   ) {
     return 'Talk to an expert'
   }
   return 'Get Template'
 })
 const ctaHref = computed(() => {
+  if (onHome.value) return '/documentation'
   if (isScheduleAudit.value) return '#audit-form'
   if (
     isNebula.value ||
@@ -58,7 +63,8 @@ const ctaHref = computed(() => {
     isTrustPage.value ||
     isAboutPage.value ||
     isCareersPage.value ||
-    isInsightsPage.value
+    isInsightsPage.value ||
+    isDocsPage.value
   ) {
     return '/schedule-audit'
   }
@@ -69,22 +75,18 @@ function hrefFor(href: string) {
   return onHome.value || !href.startsWith('#') ? href : `/${href}`
 }
 
-function navHref(href: string, label: string) {
-  if (isScheduleAudit.value && label === 'Contact') return '#audit-form'
-  if (isCaseDetail.value && label === 'Cases') return '/cases'
-  if (isAboutPage.value && label === 'About') return '/about'
-  if (isInsightsPage.value && label === 'Insights') return '/insights'
+function navHref(href: string) {
+  if (isScheduleAudit.value && href === '/schedule-audit') return '#audit-form'
   return hrefFor(href)
 }
 
-function isActive(label: string) {
-  return (
-    (isNebula.value && label === 'Product') ||
-    (isScheduleAudit.value && label === 'Contact') ||
-    (isCaseDetail.value && label === 'Cases') ||
-    (isAboutPage.value && label === 'About') ||
-    (isInsightsPage.value && label === 'Insights')
-  )
+function isActive(href: string) {
+  if (href === '/about') return isAboutPage.value
+  if (href === '/cases') return isCaseDetail.value
+  if (href === '/nebula') return isNebula.value
+  if (href === '/insights') return isInsightsPage.value
+  if (href === '/schedule-audit') return isScheduleAudit.value
+  return false
 }
 
 function onScroll() {
@@ -129,8 +131,8 @@ onBeforeUnmount(() => {
             v-for="link in navLinks"
             :key="link.href"
             class="site-header__link"
-            :class="{ 'is-active': isActive(link.label) }"
-            :href="navHref(link.href, link.label)"
+            :class="{ 'is-active': isActive(link.href) }"
+            :href="navHref(link.href)"
           >
             {{ link.label }}
           </a>
@@ -162,8 +164,8 @@ onBeforeUnmount(() => {
             v-for="link in navLinks"
             :key="link.href"
             class="mobile-nav__link"
-            :class="{ 'is-active': isActive(link.label) }"
-            :href="navHref(link.href, link.label)"
+            :class="{ 'is-active': isActive(link.href) }"
+            :href="navHref(link.href)"
             @click="closeMenu"
           >
             {{ link.label }}

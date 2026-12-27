@@ -1,5 +1,17 @@
 <script setup lang="ts">
 import type { LegalSection } from '~/components/LegalDocument.vue'
+import { usePageSeo } from '~/composables/usePageSeo'
+
+const title = 'Terms & Conditions — Corvus®'
+const description =
+  'The ground rules for using this website and for understanding how our services, content, and pricing are presented.'
+
+usePageSeo({
+  title,
+  description,
+  breadcrumbs: [{ name: 'Terms & Conditions', path: '/terms' }],
+  jsonLd: { '@type': 'WebPage', name: 'Terms & Conditions', description }
+})
 
 const sections: LegalSection[] = [
   {

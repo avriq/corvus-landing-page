@@ -216,7 +216,7 @@ defineProps<{
     transition: transform 0.7s var(--ease-out);
   }
 
-  :global(article:hover) .insight-art__svg {
+  .insight-art:hover .insight-art__svg {
     transform: scale(1.035);
   }
 }

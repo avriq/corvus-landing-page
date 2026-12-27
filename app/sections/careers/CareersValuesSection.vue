@@ -167,7 +167,7 @@ const icons: Record<CareerValue['icon'], Component> = {
   flex: none;
   place-items: center;
   border-radius: 12px;
-  background: #fff0ea;
+  background: var(--accent-soft);
   color: var(--accent-500);
 }
 

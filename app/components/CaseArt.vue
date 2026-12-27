@@ -183,7 +183,7 @@ defineProps<{
     transition: transform 0.7s var(--ease-out);
   }
 
-  :global(article:hover) .case-art__svg {
+  .case-art:hover .case-art__svg {
     transform: scale(1.035);
   }
 }

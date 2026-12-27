@@ -5,32 +5,22 @@ import TrustPracticesSection from '~/sections/trust/TrustPracticesSection.vue'
 import TrustSubprocessorsSection from '~/sections/trust/TrustSubprocessorsSection.vue'
 import TrustReportSection from '~/sections/trust/TrustReportSection.vue'
 import TrustDisclosureSection from '~/sections/trust/TrustDisclosureSection.vue'
+import { usePageSeo } from '~/composables/usePageSeo'
 
 const title = 'Trust Center — Corvus®'
 const description =
   'Review Corvus certifications, security practices, subprocessors, request the latest audit reports under NDA and report a vulnerability responsibly.'
 
-useHead({
+usePageSeo({
   title,
-  meta: [
-    { name: 'description', content: description },
-    { property: 'og:title', content: title },
-    { property: 'og:description', content: description },
-    { name: 'twitter:title', content: title },
-    { name: 'twitter:description', content: description }
-  ],
-  script: [
-    {
-      type: 'application/ld+json',
-      innerHTML: JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'WebPage',
-        name: 'Corvus Trust Center',
-        description,
-        publisher: { '@type': 'Organization', name: 'Corvus' }
-      })
-    }
-  ]
+  description,
+  breadcrumbs: [{ name: 'Trust Center', path: '/trust' }],
+  jsonLd: {
+    '@type': 'WebPage',
+    name: 'Corvus Trust Center',
+    description,
+    publisher: { '@type': 'Organization', name: 'Corvus' }
+  }
 })
 </script>
 

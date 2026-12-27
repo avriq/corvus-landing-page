@@ -360,7 +360,7 @@ import { serviceIndexItems } from '~/data/servicesIndex'
   }
 
   .services-hero__row:hover .services-hero__row-label {
-    color: #ffd7c9;
+    color: var(--accent-soft-text);
   }
 
   .services-hero__row:hover svg {

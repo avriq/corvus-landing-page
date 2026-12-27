@@ -236,7 +236,7 @@ import { jobOpenings } from '~/data/careers'
 
 @media (hover: hover) {
   .careers-roles__row:hover .careers-roles__row-copy h3 {
-    color: #ffd7c9;
+    color: var(--accent-soft-text);
   }
 
   .careers-roles__row:hover .careers-roles__arrow {

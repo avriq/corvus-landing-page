@@ -24,7 +24,7 @@ import { nebulaTestimonial } from '~/data/nebula'
             tone="dark"
             size="md"
             icon="diagonal"
-            href="/#cases"
+            href="/cases"
           />
         </div>
       </div>

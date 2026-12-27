@@ -2,6 +2,7 @@
 import InsightDetailHeroSection from '~/sections/insights/InsightDetailHeroSection.vue'
 import InsightArticleBody from '~/sections/insights/InsightArticleBody.vue'
 import InsightsCtaSection from '~/sections/insights/InsightsCtaSection.vue'
+import { usePageSeo } from '~/composables/usePageSeo'
 import { getInsightArticle } from '~/data/insights'
 
 const route = useRoute()
@@ -14,36 +15,35 @@ if (!entry) {
 const { article, detail, nextArticle } = entry
 const title = `${article.title} — Corvus® Insights`
 
-useHead({
+const publishedDate = new Date(`1 ${detail.published} 00:00:00 UTC`)
+const datePublished = Number.isNaN(publishedDate.getTime())
+  ? undefined
+  : publishedDate.toISOString().slice(0, 10)
+
+usePageSeo({
   title,
-  meta: [
-    { name: 'description', content: article.description },
-    { property: 'og:type', content: 'article' },
-    { property: 'og:title', content: title },
-    { property: 'og:description', content: article.description },
-    { name: 'twitter:title', content: title },
-    { name: 'twitter:description', content: article.description }
+  description: article.description,
+  type: 'article',
+  breadcrumbs: [
+    { name: 'Insights', path: '/insights' },
+    { name: article.title, path: `/insights/${article.slug}` }
   ],
-  script: [
-    {
-      type: 'application/ld+json',
-      innerHTML: JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'Article',
-        headline: article.title,
-        description: article.description,
-        articleSection: detail.topics[0],
-        keywords: detail.topics.join(', '),
-        author: {
-          '@type': 'Person',
-          name: detail.author.name,
-          jobTitle: detail.author.role
-        },
-        publisher: { '@type': 'Organization', name: 'Corvus' },
-        isPartOf: { '@type': 'Blog', name: 'Corvus Insights' }
-      })
-    }
-  ]
+  jsonLd: {
+    '@type': 'Article',
+    headline: article.title,
+    description: article.description,
+    articleSection: detail.topics[0],
+    keywords: detail.topics.join(', '),
+    inLanguage: 'en',
+    ...(datePublished ? { datePublished, dateModified: datePublished } : {}),
+    author: {
+      '@type': 'Person',
+      name: detail.author.name,
+      jobTitle: detail.author.role
+    },
+    publisher: { '@type': 'Organization', name: 'Corvus' },
+    isPartOf: { '@type': 'Blog', name: 'Corvus Insights' }
+  }
 })
 </script>
 

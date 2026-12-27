@@ -13,7 +13,7 @@ const route = useRoute()
 const onHome = computed(() => route.path === '/')
 const isNebula = computed(() => route.path === '/nebula')
 
-const columns = computed<FooterColumn[]>(() => {
+const rawColumns = computed<FooterColumn[]>(() => {
   if (isNebula.value) {
     return [
       { id: 'footer-product', title: 'Product', links: nebulaProductLinks },
@@ -38,6 +38,15 @@ const columns = computed<FooterColumn[]>(() => {
     { id: 'footer-social', title: 'Social', links: socialLinks }
   ]
 })
+
+const columns = computed<FooterColumn[]>(() =>
+  rawColumns.value
+    .map((column) => ({
+      ...column,
+      links: column.links.filter((link) => link.href && link.href !== '#')
+    }))
+    .filter((column) => column.links.length > 0)
+)
 
 function hrefFor(href: string) {
   return onHome.value || !href.startsWith('#') ? href : `/${href}`

@@ -4,6 +4,7 @@ import CaseChallengeSection from '~/sections/cases/CaseChallengeSection.vue'
 import CaseApproachSection from '~/sections/cases/CaseApproachSection.vue'
 import CaseResultSection from '~/sections/cases/CaseResultSection.vue'
 import CaseClosingCtaSection from '~/sections/cases/CaseClosingCtaSection.vue'
+import { usePageSeo } from '~/composables/usePageSeo'
 import { getCaseStudy } from '~/data/cases'
 
 const route = useRoute()
@@ -13,30 +14,26 @@ if (!study) {
   throw createError({ statusCode: 404, statusMessage: 'Case study not found', fatal: true })
 }
 
-const title = `${study.titleLines.join(' ')} — Corvus® Case Study`
+const studyTitle = study.titleLines.join(' ')
+const title = `${studyTitle} — Corvus® Case Study`
 
-useHead({
+usePageSeo({
   title,
-  meta: [
-    { name: 'description', content: study.summary },
-    { property: 'og:title', content: title },
-    { property: 'og:description', content: study.summary },
-    { name: 'twitter:title', content: title },
-    { name: 'twitter:description', content: study.summary }
+  description: study.summary,
+  type: 'article',
+  breadcrumbs: [
+    { name: 'Case studies', path: '/cases' },
+    { name: studyTitle, path: `/cases/${study.slug}` }
   ],
-  script: [
-    {
-      type: 'application/ld+json',
-      innerHTML: JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'Article',
-        headline: study.titleLines.join(' '),
-        description: study.summary,
-        articleSection: 'Case study',
-        author: { '@type': 'Organization', name: 'Corvus' }
-      })
-    }
-  ]
+  jsonLd: {
+    '@type': 'Article',
+    headline: studyTitle,
+    description: study.summary,
+    articleSection: 'Case study',
+    author: { '@type': 'Organization', name: 'Corvus' },
+    publisher: { '@type': 'Organization', name: 'Corvus' },
+    inLanguage: 'en'
+  }
 })
 </script>
 

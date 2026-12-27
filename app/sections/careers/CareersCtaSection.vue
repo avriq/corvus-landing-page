@@ -169,7 +169,7 @@ const careersEmail =
 
 @media (hover: hover) {
   .careers-cta__link:hover {
-    color: #ffd7c9;
+    color: var(--accent-soft-text);
   }
 
   .careers-cta__link:hover svg {

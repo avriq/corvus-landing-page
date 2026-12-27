@@ -8,33 +8,27 @@ import NebulaProofSection from '~/sections/nebula/NebulaProofSection.vue'
 import NebulaTrustSection from '~/sections/nebula/NebulaTrustSection.vue'
 import NebulaFaqSection from '~/sections/nebula/NebulaFaqSection.vue'
 import NebulaCtaSection from '~/sections/nebula/NebulaCtaSection.vue'
+import { faqPageNode, usePageSeo } from '~/composables/usePageSeo'
+import { productFaqs } from '~/data/nebula'
 
 const title = 'Nebula by Corvus® — Unified Exposure Visibility & Response'
 const description =
   'Nebula unifies exposure visibility, AI-assisted triage and guided response in one operating layer — so security teams move from signal to containment in minutes.'
 
-useHead({
+usePageSeo({
   title,
-  meta: [
-    { name: 'description', content: description },
-    { property: 'og:title', content: title },
-    { property: 'og:description', content: description },
-    { name: 'twitter:title', content: title },
-    { name: 'twitter:description', content: description }
-  ],
-  script: [
+  description,
+  breadcrumbs: [{ name: 'Nebula', path: '/nebula' }],
+  jsonLd: [
     {
-      type: 'application/ld+json',
-      innerHTML: JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'SoftwareApplication',
-        name: 'Nebula',
-        applicationCategory: 'SecurityApplication',
-        operatingSystem: 'Web',
-        description,
-        brand: { '@type': 'Brand', name: 'Corvus' }
-      })
-    }
+      '@type': 'SoftwareApplication',
+      name: 'Nebula',
+      applicationCategory: 'SecurityApplication',
+      operatingSystem: 'Web',
+      description,
+      brand: { '@type': 'Brand', name: 'Corvus' }
+    },
+    faqPageNode(productFaqs)
   ]
 })
 </script>

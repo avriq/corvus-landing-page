@@ -265,7 +265,7 @@ const gridLines = [52.8, 66.7, 80.6, 94.4]
 
 @media (hover: hover) {
   .nhero__link:hover {
-    color: #ffd7c9;
+    color: var(--accent-soft-text);
   }
 
   .nhero__link:hover svg {

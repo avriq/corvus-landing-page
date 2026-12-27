@@ -156,7 +156,7 @@ import { ArrowUpRight } from 'lucide-vue-next'
 
 @media (hover: hover) {
   .cta__secondary:hover {
-    color: #ffd7c9;
+    color: var(--accent-soft-text);
   }
 
   .cta__secondary:hover svg {

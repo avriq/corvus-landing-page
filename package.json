@@ -8,7 +8,8 @@
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
-    "typecheck": "nuxt typecheck"
+    "typecheck": "nuxt typecheck",
+    "theme:create": "node scripts/generate-theme.mjs"
   },
   "dependencies": {
     "@fontsource/geist-mono": "5.3.1",
