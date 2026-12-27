@@ -12,6 +12,9 @@ const staticPaths = [
   '/careers',
   '/insights',
   '/trust',
+  '/documentation',
+  '/documentation/foundations',
+  '/documentation/ui-kit',
   '/privacy',
   '/terms'
 ]

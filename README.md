@@ -36,6 +36,9 @@ It can also be adapted for fintech, healthtech, developer tools, AI products, or
 - `/insights/[slug]` — article detail: hero, article body, and CTA.
 - `/trust` — trust center: certifications, security practices, subprocessors, report request form, and responsible disclosure.
 - `/careers` — careers page: culture, values, open roles, hiring process, and CTA.
+- `/documentation` — documentation home: what the design system is, how to use it, how to ship a page, and the AI/agent workflow (`AGENTS.md`, project skill, references).
+- `/documentation/foundations` — foundations: grid, color tokens, typography & spacing, rules & motion, accessibility & QA.
+- `/documentation/ui-kit` — UI Kit inventory, component usage, and page patterns.
 - `/schedule-audit` — conversion page: hero with audit request form, working session steps, promise/testimonial, and FAQ.
 - `/privacy` — Privacy Policy.
 - `/terms` — Terms & Conditions.

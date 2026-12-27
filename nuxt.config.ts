@@ -1,7 +1,7 @@
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: false },
-  css: ['~/assets/css/main.css', '~/assets/css/themes.css'],
+  css: ['~/assets/css/main.css', '~/assets/css/themes.css', '~/assets/css/docs.css'],
   app: {
     head: {
       htmlAttrs: { lang: 'en', 'data-theme': 'cybersecurity' },
@@ -54,6 +54,10 @@ export default defineNuxtConfig({
     '/services/incident-response': { prerender: true },
     '/services/compliance-governance': { prerender: true },
     '/about': { prerender: true },
+    '/documentation': { prerender: true },
+    '/documentation/foundations': { prerender: true },
+    '/documentation/ui-kit': { prerender: true },
+
     '/careers': { prerender: true },
     '/insights': { prerender: true },
     '/insights/ransomware-resilience-2024': { prerender: true },

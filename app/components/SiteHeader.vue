@@ -18,6 +18,7 @@ const isServiceDetail = computed(
 const isTrustPage = computed(() => route.path === '/trust')
 const isAboutPage = computed(() => route.path === '/about')
 const isCareersPage = computed(() => route.path === '/careers')
+const isDocsPage = computed(() => route.path.startsWith('/documentation'))
 const isInsightsPage = computed(
   () => route.path === '/insights' || route.path.startsWith('/insights/')
 )
@@ -31,10 +32,12 @@ const hasDarkHero = computed(
     isTrustPage.value ||
     isAboutPage.value ||
     isCareersPage.value ||
-    isInsightsPage.value
+    isInsightsPage.value ||
+    isDocsPage.value
 )
 const solid = computed(() => scrolled.value || menuOpen.value || !hasDarkHero.value)
 const ctaLabel = computed(() => {
+  if (onHome.value) return 'See documentation'
   if (isNebula.value) return 'Book a demo'
   if (
     isScheduleAudit.value ||
@@ -43,13 +46,15 @@ const ctaLabel = computed(() => {
     isTrustPage.value ||
     isAboutPage.value ||
     isCareersPage.value ||
-    isInsightsPage.value
+    isInsightsPage.value ||
+    isDocsPage.value
   ) {
     return 'Talk to an expert'
   }
   return 'Get Template'
 })
 const ctaHref = computed(() => {
+  if (onHome.value) return '/documentation'
   if (isScheduleAudit.value) return '#audit-form'
   if (
     isNebula.value ||
@@ -58,7 +63,8 @@ const ctaHref = computed(() => {
     isTrustPage.value ||
     isAboutPage.value ||
     isCareersPage.value ||
-    isInsightsPage.value
+    isInsightsPage.value ||
+    isDocsPage.value
   ) {
     return '/schedule-audit'
   }
