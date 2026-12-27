@@ -1,6 +1,24 @@
 <script setup lang="ts">
 import { ArrowUpRight } from 'lucide-vue-next'
 import { trustSubprocessors } from '~/data/trust'
+
+const tableColumns = [
+  { key: 'provider', label: 'PROVIDER', width: '316px', primary: true },
+  { key: 'purpose', label: 'PURPOSE', width: '340px' },
+  { key: 'data', label: 'DATA CATEGORY', width: '300px' },
+  { key: 'region', label: 'REGION', width: '140px', mono: true },
+  { key: 'status', label: 'STATUS', width: 'minmax(112px, 1fr)', align: 'right' }
+]
+
+const tableRows = computed(() =>
+  trustSubprocessors.map((processor) => ({
+    provider: processor.provider,
+    purpose: processor.purpose,
+    data: processor.data,
+    region: processor.region,
+    status: { text: 'ACTIVE', status: 'active' }
+  }))
+)
 </script>
 
 <template>
@@ -26,32 +44,12 @@ import { trustSubprocessors } from '~/data/trust'
         </div>
       </div>
 
-      <div class="trust-processors__scroll" v-reveal="60">
-        <table class="trust-processors__table">
-          <thead>
-            <tr>
-              <th scope="col">PROVIDER</th>
-              <th scope="col">PURPOSE</th>
-              <th scope="col">DATA CATEGORY</th>
-              <th scope="col">REGION</th>
-              <th scope="col">STATUS</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-for="processor in trustSubprocessors" :key="processor.provider">
-              <th scope="row">{{ processor.provider }}</th>
-              <td>{{ processor.purpose }}</td>
-              <td>{{ processor.data }}</td>
-              <td class="trust-processors__region">{{ processor.region }}</td>
-              <td class="trust-processors__status-cell">
-                <span class="trust-processors__status">
-                  <span aria-hidden="true" />
-                  ACTIVE
-                </span>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+      <div v-reveal="60">
+        <DataTable
+          :columns="tableColumns"
+          :rows="tableRows"
+          aria-label="Subprocessors"
+        />
       </div>
 
       <div class="trust-processors__foot" v-reveal>

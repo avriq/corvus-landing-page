@@ -31,10 +31,10 @@ import { ArrowUpRight } from 'lucide-vue-next'
           icon="chevron"
           href="/schedule-audit"
         />
-        <a class="about-cta__link" href="mailto:careers@corvus.security?subject=Open%20roles">
+        <NuxtLink class="about-cta__link" to="/careers">
           See open roles
           <ArrowUpRight :size="16" :stroke-width="2" aria-hidden="true" />
-        </a>
+        </NuxtLink>
         <p class="about-cta__proof">
           <span aria-hidden="true" />
           48 specialists · 6 countries

@@ -24,26 +24,17 @@ import { aboutPeople } from '~/data/about'
       </div>
 
       <div class="about-team__grid">
-        <article
+        <PersonCard
           v-for="(person, index) in aboutPeople"
           :key="person.name"
-          class="about-team__card"
+          :index="person.index"
+          :initials="person.initials"
+          :tag="person.tag"
+          :name="person.name"
+          :role="person.role"
+          :theme="person.theme"
           v-reveal="index * 60"
-        >
-          <div class="about-team__visual" :class="`about-team__visual--${person.theme}`">
-            <span class="about-team__ring about-team__ring--a" aria-hidden="true" />
-            <span class="about-team__ring about-team__ring--b" aria-hidden="true" />
-            <div class="about-team__visual-top">
-              <span>{{ person.index }}</span>
-              <span>{{ person.tag }}</span>
-            </div>
-            <p class="about-team__initials" aria-hidden="true">{{ person.initials }}</p>
-          </div>
-          <div class="about-team__body">
-            <h3>{{ person.name }}</h3>
-            <p>{{ person.role }}</p>
-          </div>
-        </article>
+        />
       </div>
 
       <div class="about-team__note" v-reveal>
