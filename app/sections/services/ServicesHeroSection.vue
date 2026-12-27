@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ArrowDown, ArrowUpRight, ChevronRight, Compass } from 'lucide-vue-next'
+import { ArrowDown, ChevronRight } from 'lucide-vue-next'
 import { serviceIndexItems } from '~/data/servicesIndex'
 </script>
 
@@ -55,32 +55,7 @@ import { serviceIndexItems } from '~/data/servicesIndex'
           </div>
         </div>
 
-        <aside class="services-hero__panel" aria-label="Service index" v-reveal="80">
-          <div class="services-hero__panel-head">
-            <span>SERVICE INDEX / 04</span>
-            <span>CORVUS / 2026</span>
-          </div>
-
-          <div class="services-hero__list">
-            <NuxtLink
-              v-for="item in serviceIndexItems"
-              :key="item.slug"
-              class="services-hero__row"
-              :to="`/services/${item.slug}`"
-            >
-              <span class="services-hero__row-main">
-                <span class="services-hero__row-index">{{ item.index }}</span>
-                <span class="services-hero__row-label">{{ item.title }}</span>
-              </span>
-              <ArrowUpRight :size="16" :stroke-width="1.8" aria-hidden="true" />
-            </NuxtLink>
-          </div>
-
-          <p class="services-hero__panel-note">
-            <Compass :size="16" :stroke-width="1.8" aria-hidden="true" />
-            <span>Not sure where to start? A 30-minute audit scopes the right first move.</span>
-          </p>
-        </aside>
+        <ServiceIndexPanel :items="serviceIndexItems" v-reveal="80" />
       </div>
     </div>
   </section>

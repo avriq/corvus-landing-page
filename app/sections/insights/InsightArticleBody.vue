@@ -4,13 +4,9 @@ import { ref } from 'vue'
 import {
   ArrowUpRight,
   ChevronRight,
-  CircleCheck,
   Cloud,
   Link as LinkIcon,
   Linkedin,
-  Lock,
-  Quote,
-  RotateCcw,
   Route,
   ScanSearch,
   ScrollText,
@@ -18,11 +14,7 @@ import {
   Sparkles,
   Twitter
 } from 'lucide-vue-next'
-import type {
-  InsightArticle,
-  InsightArticleDetail,
-  InsightMoveIcon
-} from '~/data/insights'
+import type { InsightArticle, InsightArticleDetail } from '~/data/insights'
 
 const props = defineProps<{
   article: InsightArticle
@@ -39,16 +31,6 @@ const articleIcons: Record<InsightArticle['icon'], Component> = {
   scroll: ScrollText
 }
 
-const moveIcons: Record<InsightMoveIcon, Component> = {
-  shield: ShieldCheck,
-  route: Route,
-  rotate: RotateCcw,
-  scan: ScanSearch,
-  cloud: Cloud,
-  lock: Lock,
-  sparkles: Sparkles,
-  scroll: ScrollText
-}
 
 const nextIcon = computed(() => articleIcons[props.nextArticle.icon])
 
@@ -154,14 +136,10 @@ async function copyLink() {
           <div class="insight-article__paragraphs">
             <p v-for="(paragraph, index) in detail.sectionTwo.paragraphs" :key="index">{{ paragraph }}</p>
           </div>
-          <figure class="insight-article__quote">
-            <span class="insight-article__quote-rule" aria-hidden="true" />
-            <div class="insight-article__quote-copy">
-              <Quote :size="26" :stroke-width="1.8" aria-hidden="true" />
-              <blockquote>{{ detail.sectionTwo.quote }}</blockquote>
-              <figcaption>{{ detail.sectionTwo.quoteAttribution }}</figcaption>
-            </div>
-          </figure>
+          <PullQuote
+            :quote="detail.sectionTwo.quote"
+            :attribution="detail.sectionTwo.quoteAttribution"
+          />
         </section>
 
         <section id="insight-section-3" class="insight-article__section" aria-labelledby="insight-section-3-title">
@@ -172,33 +150,17 @@ async function copyLink() {
           <p class="insight-article__text">{{ detail.sectionThree.intro }}</p>
 
           <div class="insight-article__moves">
-            <article
+            <PlaybookCard
               v-for="move in detail.sectionThree.moves"
               :key="move.index"
-              class="insight-article__move"
-            >
-              <div class="insight-article__move-top">
-                <span class="insight-article__move-index">{{ move.index }}</span>
-                <span class="insight-article__move-icon">
-                  <component :is="moveIcons[move.icon]" :size="18" :stroke-width="1.8" aria-hidden="true" />
-                </span>
-              </div>
-              <div class="insight-article__move-copy">
-                <h3>{{ move.title }}</h3>
-                <p>{{ move.body }}</p>
-              </div>
-            </article>
+              :index="move.index"
+              :title="move.title"
+              :body="move.body"
+              :icon="move.icon"
+            />
           </div>
 
-          <aside class="insight-article__field-note">
-            <span class="insight-article__field-note-icon" aria-hidden="true">
-              <Sparkles :size="20" :stroke-width="1.8" />
-            </span>
-            <div>
-              <p class="insight-article__field-note-label">{{ fieldNoteLabel }}</p>
-              <p class="insight-article__field-note-text">{{ detail.sectionThree.fieldNote }}</p>
-            </div>
-          </aside>
+          <FieldNoteCallout :label="fieldNoteLabel" :text="detail.sectionThree.fieldNote" />
         </section>
 
         <section id="insight-section-4" class="insight-article__section" aria-labelledby="insight-section-4-title">

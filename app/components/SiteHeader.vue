@@ -17,6 +17,7 @@ const isServiceDetail = computed(
 )
 const isTrustPage = computed(() => route.path === '/trust')
 const isAboutPage = computed(() => route.path === '/about')
+const isCareersPage = computed(() => route.path === '/careers')
 const isInsightsPage = computed(
   () => route.path === '/insights' || route.path.startsWith('/insights/')
 )
@@ -29,6 +30,7 @@ const hasDarkHero = computed(
     isServiceDetail.value ||
     isTrustPage.value ||
     isAboutPage.value ||
+    isCareersPage.value ||
     isInsightsPage.value
 )
 const solid = computed(() => scrolled.value || menuOpen.value || !hasDarkHero.value)
@@ -40,6 +42,7 @@ const ctaLabel = computed(() => {
     isServiceDetail.value ||
     isTrustPage.value ||
     isAboutPage.value ||
+    isCareersPage.value ||
     isInsightsPage.value
   ) {
     return 'Talk to an expert'
@@ -54,6 +57,7 @@ const ctaHref = computed(() => {
     isServiceDetail.value ||
     isTrustPage.value ||
     isAboutPage.value ||
+    isCareersPage.value ||
     isInsightsPage.value
   ) {
     return '/schedule-audit'

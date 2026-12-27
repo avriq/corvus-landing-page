@@ -1,13 +1,5 @@
 <script setup lang="ts">
-import type { Component } from 'vue'
-import { CalendarRange, Repeat, Users } from 'lucide-vue-next'
-import { engagementModels, type EngagementIcon } from '~/data/servicesIndex'
-
-const icons: Record<EngagementIcon, Component> = {
-  'calendar-range': CalendarRange,
-  repeat: Repeat,
-  users: Users
-}
+import { engagementModels } from '~/data/servicesIndex'
 </script>
 
 <template>
@@ -31,30 +23,17 @@ const icons: Record<EngagementIcon, Component> = {
       </div>
 
       <div class="services-engagement__grid">
-        <article
+        <EngagementCard
           v-for="(model, index) in engagementModels"
           :key="model.title"
-          class="services-engagement__card"
-          :class="{ 'is-dark': model.theme === 'dark' }"
+          :tag="model.tag"
+          :icon="model.icon"
+          :title="model.title"
+          :body="model.body"
+          :best-for="model.bestFor"
+          :theme="model.theme"
           v-reveal="index * 60"
-        >
-          <div class="services-engagement__card-top">
-            <span class="services-engagement__card-tag">{{ model.tag }}</span>
-            <span class="services-engagement__card-icon">
-              <component :is="icons[model.icon]" :size="18" :stroke-width="1.8" aria-hidden="true" />
-            </span>
-          </div>
-
-          <div class="services-engagement__card-copy">
-            <h3>{{ model.title }}</h3>
-            <p>{{ model.body }}</p>
-          </div>
-
-          <div class="services-engagement__card-foot">
-            <span class="services-engagement__divider" aria-hidden="true" />
-            <p>{{ model.bestFor }}</p>
-          </div>
-        </article>
+        />
       </div>
     </div>
   </section>

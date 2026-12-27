@@ -1,26 +1,23 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { ArrowUpRight } from 'lucide-vue-next'
-import { insightArticles, type InsightArticle } from '~/data/insights'
+import { insightArticles } from '~/data/insights'
 
-const filters = ['All insights', 'Field notes', 'Explainers', 'Fundamentals'] as const
-type Filter = (typeof filters)[number]
-
-const activeFilter = ref<Filter>('All insights')
-
-const categoryByFilter: Record<Exclude<Filter, 'All insights'>, InsightArticle['category']> = {
-  'Field notes': 'field-notes',
-  Explainers: 'explainers',
-  Fundamentals: 'fundamentals'
-}
-
-const filtered = computed(() => {
-  if (activeFilter.value === 'All insights') return insightArticles
-  const category = categoryByFilter[activeFilter.value]
-  return insightArticles.filter((item) => item.category === category)
-})
-
+const activeFilter = ref('all')
 const totalCount = String(insightArticles.length).padStart(2, '0')
+
+const filterOptions = computed(() => [
+  { label: 'All insights', value: 'all', count: totalCount },
+  { label: 'Field notes', value: 'field-notes' },
+  { label: 'Explainers', value: 'explainers' },
+  { label: 'Fundamentals', value: 'fundamentals' }
+])
+
+const filtered = computed(() =>
+  activeFilter.value === 'all'
+    ? insightArticles
+    : insightArticles.filter((item) => item.category === activeFilter.value)
+)
 </script>
 
 <template>
@@ -28,25 +25,12 @@ const totalCount = String(insightArticles.length).padStart(2, '0')
     <div class="container insights-library__inner">
       <h2 id="insights-library-title" class="sr-only">All insights</h2>
 
-      <div class="insights-library__toolbar" v-reveal>
-        <div class="insights-library__filters" role="group" aria-label="Filter insights by type">
-          <button
-            v-for="filter in filters"
-            :key="filter"
-            type="button"
-            class="insights-library__filter"
-            :class="{ 'is-active': activeFilter === filter }"
-            :aria-pressed="activeFilter === filter"
-            @click="activeFilter = filter"
-          >
-            {{ filter }}
-            <span v-if="filter === 'All insights'" class="insights-library__filter-count">
-              {{ totalCount }}
-            </span>
-          </button>
-        </div>
-        <p class="insights-library__sort">SORTED BY / LATEST</p>
-      </div>
+      <FilterToolbar
+        v-model="activeFilter"
+        :options="filterOptions"
+        aria-label="Filter insights by type"
+        v-reveal
+      />
 
       <div class="insights-library__grid">
         <NuxtLink

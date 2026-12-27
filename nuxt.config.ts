@@ -50,6 +50,7 @@ export default defineNuxtConfig({
     '/services/incident-response': { prerender: true },
     '/services/compliance-governance': { prerender: true },
     '/about': { prerender: true },
+    '/careers': { prerender: true },
     '/insights': { prerender: true },
     '/insights/ransomware-resilience-2024': { prerender: true },
     '/insights/zero-trust-security-explained': { prerender: true },

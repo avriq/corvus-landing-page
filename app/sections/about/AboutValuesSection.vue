@@ -1,14 +1,5 @@
 <script setup lang="ts">
-import type { Component } from 'vue'
-import { CircleCheck, Fingerprint, Gauge, ScanSearch } from 'lucide-vue-next'
-import { aboutValues, type AboutValue } from '~/data/about'
-
-const icons: Record<AboutValue['icon'], Component> = {
-  scan: ScanSearch,
-  fingerprint: Fingerprint,
-  gauge: Gauge,
-  check: CircleCheck
-}
+import { aboutValues } from '~/data/about'
 </script>
 
 <template>
@@ -34,24 +25,16 @@ const icons: Record<AboutValue['icon'], Component> = {
       </div>
 
       <div class="about-values__grid">
-        <article
+        <ValueCard
           v-for="(value, index) in aboutValues"
           :key="value.title"
-          class="about-values__card"
+          :index="value.index"
+          :icon="value.icon"
+          :title="value.title"
+          :body="value.body"
+          :tag="value.tag"
           v-reveal="index * 60"
-        >
-          <div class="about-values__card-top">
-            <p>{{ value.index }}</p>
-            <span class="about-values__icon">
-              <component :is="icons[value.icon]" :size="20" :stroke-width="1.8" aria-hidden="true" />
-            </span>
-          </div>
-          <div class="about-values__copy">
-            <h3>{{ value.title }}</h3>
-            <p>{{ value.body }}</p>
-          </div>
-          <p class="about-values__tag">{{ value.tag }}</p>
-        </article>
+        />
       </div>
     </div>
   </section>
