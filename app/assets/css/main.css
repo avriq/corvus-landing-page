@@ -27,6 +27,9 @@
   --accent-600: #e2522b;
   --accent-700: #c2401c;
   --accent-glow: #ff8a4c;
+  --accent-soft: #fff1eb;
+  --accent-soft-text: #ffd7c9;
+  --accent-contrast: #1a0a05;
   --success: #7bf2a8;
 
   /* Semantic roles */
@@ -36,8 +39,8 @@
   --surface-inverse-raised: var(--ink-700);
   --surface-inverse-soft: var(--ink-600);
   --text-primary: var(--ink-900);
-  --text-secondary: #6e6e6e;
-  --text-muted: #8e8e8e;
+  --text-secondary: var(--neutral-600);
+  --text-muted: var(--neutral-500);
   --text-on-inverse: #ffffff;
   --text-on-inverse-muted: #9c9c9c;
   --text-accent: var(--accent-700);
@@ -141,7 +144,7 @@ svg {
 
 ::selection {
   background: var(--accent-500);
-  color: #1a0a05;
+  color: var(--accent-contrast);
 }
 
 :focus-visible {
@@ -169,7 +172,7 @@ svg {
   padding: 10px 16px;
   border-radius: 10px;
   background: var(--accent-500);
-  color: #1a0a05;
+  color: var(--accent-contrast);
   font-size: 14px;
   font-weight: 600;
   transform: translateY(-160%);

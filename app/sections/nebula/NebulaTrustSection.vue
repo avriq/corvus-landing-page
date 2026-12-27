@@ -229,7 +229,7 @@ const badges = ['SOC 2 TYPE II', 'ISO 27001', 'GDPR', 'SSO / SCIM']
 
 @media (hover: hover) {
   .ntrust__link:hover {
-    color: #ffd7c9;
+    color: var(--accent-soft-text);
   }
 
   .ntrust__link:hover :deep(svg) {

@@ -167,7 +167,7 @@ withDefaults(
 
 @media (hover: hover) {
   .case-cta__link:hover {
-    color: #ffd7c9;
+    color: var(--accent-soft-text);
   }
 
   .case-cta__link:hover svg {

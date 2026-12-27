@@ -43,7 +43,7 @@ withDefaults(
   place-items: center;
   border-radius: 12px;
   background: var(--accent-500);
-  color: #1a0a05;
+  color: var(--accent-contrast);
 }
 
 .field-note__copy {

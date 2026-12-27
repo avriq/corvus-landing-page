@@ -12,20 +12,23 @@ import PricingSection from '~/sections/PricingSection.vue'
 import InsightsSection from '~/sections/InsightsSection.vue'
 import FaqSection from '~/sections/FaqSection.vue'
 import CtaSection from '~/sections/CtaSection.vue'
+import { faqPageNode, usePageSeo } from '~/composables/usePageSeo'
+import { faqs } from '~/data/landing'
 
-useHead({
-  script: [
+const title = 'Corvus® — Enterprise Cybersecurity'
+const description =
+  'Enterprise-grade cybersecurity solutions designed to secure infrastructure, reduce risk, and keep your business moving.'
+
+usePageSeo({
+  title,
+  description,
+  jsonLd: [
     {
-      type: 'application/ld+json',
-      innerHTML: JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'Organization',
-        name: 'Corvus',
-        description:
-          'Enterprise-grade cybersecurity solutions designed to secure infrastructure, reduce risk, and keep your business moving.',
-        sameAs: ['#']
-      })
-    }
+      '@type': 'WebPage',
+      name: title,
+      description
+    },
+    faqPageNode(faqs)
   ]
 })
 </script>

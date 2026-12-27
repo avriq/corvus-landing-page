@@ -2,32 +2,32 @@
 import CasesIndexHeroSection from '~/sections/cases/CasesIndexHeroSection.vue'
 import CasesLibrarySection from '~/sections/cases/CasesLibrarySection.vue'
 import CaseClosingCtaSection from '~/sections/cases/CaseClosingCtaSection.vue'
+import { usePageSeo } from '~/composables/usePageSeo'
+import { caseStudies } from '~/data/cases'
 
 const title = 'Case studies — Corvus®'
 const description =
   'How Corvus teams closed exposure, passed audits and kept delivery moving across banking, healthcare and cloud.'
 const ctaTitle: [string, string] = ['Bring us the exposure', 'you can’t see yet.']
 
-useHead({
+usePageSeo({
   title,
-  meta: [
-    { name: 'description', content: description },
-    { property: 'og:title', content: title },
-    { property: 'og:description', content: description },
-    { name: 'twitter:title', content: title },
-    { name: 'twitter:description', content: description }
-  ],
-  script: [
-    {
-      type: 'application/ld+json',
-      innerHTML: JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'CollectionPage',
-        name: 'Corvus case studies',
-        description
-      })
+  description,
+  breadcrumbs: [{ name: 'Case studies', path: '/cases' }],
+  jsonLd: {
+    '@type': 'CollectionPage',
+    name: 'Corvus case studies',
+    description,
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: caseStudies.map((study, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: study.titleLines.join(' '),
+        url: `/cases/${study.slug}`
+      }))
     }
-  ]
+  }
 })
 </script>
 

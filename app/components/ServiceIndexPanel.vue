@@ -151,7 +151,7 @@ const props = withDefaults(
 
 @media (hover: hover) {
   .service-index__row:hover .service-index__row-label {
-    color: #ffd7c9;
+    color: var(--accent-soft-text);
   }
 
   .service-index__row:hover svg {

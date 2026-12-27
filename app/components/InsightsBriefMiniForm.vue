@@ -159,7 +159,7 @@ async function submit() {
   height: 42px;
   border-radius: 12px;
   background: var(--accent-500);
-  color: #1a0a05;
+  color: var(--accent-contrast);
   font-size: 13px;
   font-weight: 600;
   line-height: 16px;

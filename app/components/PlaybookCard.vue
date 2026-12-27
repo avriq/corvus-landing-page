@@ -98,7 +98,7 @@ const iconComponent = computed(() => icons[props.icon])
   flex: none;
   place-items: center;
   border-radius: 10px;
-  background: #fff0ea;
+  background: var(--accent-soft);
   color: var(--accent-500);
 }
 

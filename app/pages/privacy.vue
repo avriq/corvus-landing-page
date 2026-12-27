@@ -1,5 +1,17 @@
 <script setup lang="ts">
 import type { LegalSection } from '~/components/LegalDocument.vue'
+import { usePageSeo } from '~/composables/usePageSeo'
+
+const title = 'Privacy Policy — Corvus®'
+const description =
+  'How Corvus handles information you share through this website — written to be short, specific, and easy to act on.'
+
+usePageSeo({
+  title,
+  description,
+  breadcrumbs: [{ name: 'Privacy Policy', path: '/privacy' }],
+  jsonLd: { '@type': 'WebPage', name: 'Privacy Policy', description }
+})
 
 const sections: LegalSection[] = [
   {

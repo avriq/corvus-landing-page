@@ -220,7 +220,7 @@ const icons = {
 @media (hover: hover) {
   .step:hover .step__icon {
     border-color: #ffd0c0;
-    background: #fff1eb;
+    background: var(--accent-soft);
     color: var(--accent-700);
   }
 }

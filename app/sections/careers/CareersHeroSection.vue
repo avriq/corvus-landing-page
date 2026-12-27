@@ -408,7 +408,7 @@ import { jobOpenings } from '~/data/careers'
   }
 
   .careers-hero__role:hover .careers-hero__role-copy strong {
-    color: #ffd7c9;
+    color: var(--accent-soft-text);
   }
 
   .careers-hero__role:hover > svg {

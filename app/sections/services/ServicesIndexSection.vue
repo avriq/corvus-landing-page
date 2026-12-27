@@ -185,7 +185,7 @@ const icons: Record<ServiceIndexIcon, Component> = {
   flex: none;
   place-items: center;
   border-radius: 14px;
-  background: #fff0ea;
+  background: var(--accent-soft);
   color: var(--accent-500);
 }
 

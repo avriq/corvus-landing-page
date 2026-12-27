@@ -584,7 +584,7 @@ async function copyLink() {
   flex: none;
   place-items: center;
   border-radius: 10px;
-  background: #fff0ea;
+  background: var(--accent-soft);
   color: var(--accent-500);
 }
 
@@ -628,7 +628,7 @@ async function copyLink() {
   place-items: center;
   border-radius: 12px;
   background: var(--accent-500);
-  color: #1a0a05;
+  color: var(--accent-contrast);
 }
 
 .insight-article__field-note-label {

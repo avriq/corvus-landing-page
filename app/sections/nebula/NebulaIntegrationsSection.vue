@@ -214,7 +214,7 @@ const icons: Record<Connector['icon'], Component> = {
 
 @media (hover: hover) {
   .nintegrations__foot a:hover {
-    color: #ffd7c9;
+    color: var(--accent-soft-text);
   }
 
   .nintegrations__foot a:hover :deep(svg) {

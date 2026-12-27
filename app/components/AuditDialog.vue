@@ -327,7 +327,7 @@ onBeforeUnmount(() => {
   margin-top: 14px;
   padding: 6px 11px;
   border-radius: var(--radius-full);
-  background: #fff1eb;
+  background: var(--accent-soft);
   color: #7a2e17;
   font-family: var(--font-mono);
   font-size: 11px;
@@ -405,7 +405,7 @@ onBeforeUnmount(() => {
 
 .audit__field.has-error input,
 .audit__field.has-error textarea {
-  border-color: #c2401c;
+  border-color: var(--accent-700);
   background: #fff7f4;
 }
 
@@ -427,7 +427,7 @@ onBeforeUnmount(() => {
   padding: 10px 12px;
   border: 1px solid #f3c5b6;
   border-radius: 12px;
-  background: #fff1eb;
+  background: var(--accent-soft);
   color: #7a2e17;
   font-size: 13px;
   line-height: 19px;
@@ -499,7 +499,7 @@ onBeforeUnmount(() => {
   height: 62px;
   margin-bottom: 22px;
   border-radius: 18px;
-  background: #fff1eb;
+  background: var(--accent-soft);
   color: var(--accent-700);
 }
 
