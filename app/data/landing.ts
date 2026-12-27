@@ -87,8 +87,8 @@ export interface Faq {
 }
 
 export const navLinks: NavLink[] = [
-  { label: 'About', href: '#about' },
-  { label: 'Cases', href: '#cases' },
+  { label: 'About', href: '/about' },
+  { label: 'Cases', href: '/cases' },
   { label: 'Product', href: '/nebula' },
   { label: 'Insights', href: '/insights' },
   { label: 'Contact', href: '/schedule-audit' }
@@ -409,7 +409,7 @@ export const legalLinks: NavLink[] = [
 ]
 
 export const socialLinks: NavLink[] = [
-  { label: 'X / Twitter', href: '#' },
+  { label: 'X', href: '#' },
   { label: 'YouTube', href: '#' },
   { label: 'LinkedIn', href: '#' },
   { label: 'Phone', href: '#' }

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ArrowUpRight } from 'lucide-vue-next'
 import { pagePatterns, uiKitGroups } from '~/data/documentation'
+import UiKitPreview from './UiKitPreview.vue'
 
 const kitSteps = [
   {
@@ -84,7 +85,15 @@ const rows = [{ provider: 'Amazon Web Services' }]
           </div>
           <h3>{{ group.title }}</h3>
           <div class="ui-inventory__items">
-            <span v-for="item in group.items" :key="item">{{ item }}</span>
+            <div v-for="item in group.items" :key="item.name" class="ui-item">
+              <div class="ui-item__head">
+                <h4>{{ item.name }}</h4>
+              </div>
+              <div class="ui-item__preview" inert>
+                <UiKitPreview :kind="item.preview" />
+              </div>
+              <pre class="doc-pre ui-item__code"><code>{{ item.code }}</code></pre>
+            </div>
           </div>
         </article>
       </div>
@@ -207,16 +216,16 @@ const rows = [{ provider: 'Amazon Web Services' }]
 }
 
 .ui-inventory {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
+  flex-direction: column;
   gap: 16px;
 }
 
 .ui-inventory__card {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 22px;
+  gap: 18px;
+  padding: 24px;
   border: 1px solid var(--neutral-100);
   border-radius: var(--radius-xl);
   background: var(--paper-50);
@@ -252,23 +261,51 @@ const rows = [{ provider: 'Amazon Web Services' }]
 }
 
 .ui-inventory__items {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
 }
 
-.ui-inventory__items span {
-  display: inline-flex;
-  height: 26px;
-  align-items: center;
-  padding: 0 8px;
-  border-radius: 8px;
+.ui-item {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--neutral-100);
+  border-radius: 18px;
   background: var(--paper-100);
-  color: #4a4a4a;
-  font-family: var(--font-mono);
-  font-size: 10px;
+}
+
+.ui-item__head h4 {
+  margin: 0;
+  color: var(--ink-900);
+  font-size: 15px;
   font-weight: 500;
-  line-height: 14px;
+  letter-spacing: -0.012em;
+  line-height: 20px;
+}
+
+.ui-item__preview {
+  display: flex;
+  height: 360px;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  overflow: hidden;
+  border: 1px solid var(--neutral-100);
+  border-radius: 14px;
+  background: var(--paper-50);
+}
+
+.ui-item__code {
+  margin: 0;
+  padding: 14px;
+  border-radius: 14px;
+  font-size: 11px;
+  line-height: 18px;
+  white-space: pre-wrap;
+  word-break: break-word;
 }
 
 .ui-patterns-wrap {
@@ -382,8 +419,12 @@ const rows = [{ provider: 'Amazon Web Services' }]
 }
 
 @media (max-width: 760px) {
-  .ui-inventory {
+  .ui-inventory__items {
     grid-template-columns: 1fr;
+  }
+
+  .ui-item__preview {
+    padding: 14px;
   }
 
   .ui-note {

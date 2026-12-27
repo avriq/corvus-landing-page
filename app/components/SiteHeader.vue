@@ -75,22 +75,18 @@ function hrefFor(href: string) {
   return onHome.value || !href.startsWith('#') ? href : `/${href}`
 }
 
-function navHref(href: string, label: string) {
-  if (isScheduleAudit.value && label === 'Contact') return '#audit-form'
-  if (isCaseDetail.value && label === 'Cases') return '/cases'
-  if (isAboutPage.value && label === 'About') return '/about'
-  if (isInsightsPage.value && label === 'Insights') return '/insights'
+function navHref(href: string) {
+  if (isScheduleAudit.value && href === '/schedule-audit') return '#audit-form'
   return hrefFor(href)
 }
 
-function isActive(label: string) {
-  return (
-    (isNebula.value && label === 'Product') ||
-    (isScheduleAudit.value && label === 'Contact') ||
-    (isCaseDetail.value && label === 'Cases') ||
-    (isAboutPage.value && label === 'About') ||
-    (isInsightsPage.value && label === 'Insights')
-  )
+function isActive(href: string) {
+  if (href === '/about') return isAboutPage.value
+  if (href === '/cases') return isCaseDetail.value
+  if (href === '/nebula') return isNebula.value
+  if (href === '/insights') return isInsightsPage.value
+  if (href === '/schedule-audit') return isScheduleAudit.value
+  return false
 }
 
 function onScroll() {
@@ -135,8 +131,8 @@ onBeforeUnmount(() => {
             v-for="link in navLinks"
             :key="link.href"
             class="site-header__link"
-            :class="{ 'is-active': isActive(link.label) }"
-            :href="navHref(link.href, link.label)"
+            :class="{ 'is-active': isActive(link.href) }"
+            :href="navHref(link.href)"
           >
             {{ link.label }}
           </a>
@@ -168,8 +164,8 @@ onBeforeUnmount(() => {
             v-for="link in navLinks"
             :key="link.href"
             class="mobile-nav__link"
-            :class="{ 'is-active': isActive(link.label) }"
-            :href="navHref(link.href, link.label)"
+            :class="{ 'is-active': isActive(link.href) }"
+            :href="navHref(link.href)"
             @click="closeMenu"
           >
             {{ link.label }}

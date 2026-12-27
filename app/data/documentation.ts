@@ -475,70 +475,475 @@ export const qaChecklist = [
   'A new pattern is added to the UI Kit before it ships.'
 ]
 
+export type UiKitPreviewKind =
+  | 'split-button'
+  | 'plan-cta'
+  | 'button-link'
+  | 'arrow-icon'
+  | 'section-label'
+  | 'status-chip'
+  | 'avatar-initials'
+  | 'avatar-stack'
+  | 'stat-card'
+  | 'service-card'
+  | 'testimonial-card'
+  | 'case-card'
+  | 'insight-card'
+  | 'plan-card'
+  | 'faq-item'
+  | 'filter-toolbar'
+  | 'share-buttons'
+  | 'audit-form'
+  | 'trust-form'
+  | 'brief-form'
+  | 'brief-mini'
+  | 'data-table'
+  | 'pull-quote'
+  | 'field-note'
+  | 'playbook-card'
+  | 'field-text'
+  | 'field-select'
+  | 'field-textarea'
+  | 'control-checkbox'
+  | 'control-radio'
+  | 'control-switch'
+  | 'field-number'
+  | 'control-slider'
+  | 'field-date'
+  | 'field-search'
+  | 'field-file'
+  | 'value-card'
+  | 'person-card'
+  | 'engagement-card'
+  | 'service-index'
+
+export interface UiKitItem {
+  name: string
+  preview: UiKitPreviewKind
+  code: string
+}
+
 export interface UiKitGroup {
   index: string
   tag: string
   count: string
   title: string
-  items: string[]
+  items: UiKitItem[]
 }
 
 export const uiKitGroups: UiKitGroup[] = [
   {
     index: '01',
     tag: 'ACTIONS',
-    count: '03 COMPONENTS',
+    count: '04 COMPONENTS',
     title: 'Buttons & actions',
-    items: ['SplitButton', 'Plan CTA', 'Arrow icon']
+    items: [
+      {
+        name: 'SplitButton',
+        preview: 'split-button',
+        code: `<SplitButton
+  label="Talk to an expert"
+  tone="dark"
+  size="md"
+  icon="chevron"
+  href="/schedule-audit"
+/>`
+      },
+      {
+        name: 'Plan CTA',
+        preview: 'plan-cta',
+        code: `<PlanCard
+  :plan="plans[1]"
+  billing="annually"
+  @action="handlePlanAction"
+/>`
+      },
+      {
+        name: 'Button link',
+        preview: 'button-link',
+        code: `<ButtonLink
+  to="/documentation/foundations#themes"
+  icon="arrow"
+>
+  View predefined themes
+</ButtonLink>`
+      },
+      {
+        name: 'Arrow icon',
+        preview: 'arrow-icon',
+        code: `<script setup lang="ts">
+import { ArrowUpRight } from 'lucide-vue-next'
+<\/script>
+
+<ArrowUpRight :size="16" :stroke-width="2" />`
+      }
+    ]
   },
   {
     index: '02',
     tag: 'MARKERS',
-    count: '03 COMPONENTS',
+    count: '04 COMPONENTS',
     title: 'Labels & status',
-    items: ['Eyebrow label', 'Status chip', 'Avatar initials']
+    items: [
+      {
+        name: 'Section label',
+        preview: 'section-label',
+        code: `<SectionLabel>FIELD NOTE / 01</SectionLabel>`
+      },
+      {
+        name: 'Status chip',
+        preview: 'status-chip',
+        code: `<StatusChip tone="dark">
+  Threat level: monitored
+</StatusChip>`
+      },
+      {
+        name: 'Avatar initials',
+        preview: 'avatar-initials',
+        code: `<AvatarInitials
+  initials="AR"
+  size="lg"
+  tone="dark"
+/>`
+      },
+      {
+        name: 'Avatar stack',
+        preview: 'avatar-stack',
+        code: `<AvatarStack
+  :items="[
+    { initials: 'AR', tone: 'dark' },
+    { initials: 'MC', tone: 'accent' }
+  ]"
+  count="100+"
+/>`
+      }
+    ]
   },
   {
     index: '03',
     tag: 'CARDS',
     count: '06 COMPONENTS',
     title: 'Content cards',
-    items: ['Stat', 'Service', 'Testimonial', 'Case', 'Insight', 'Plan']
+    items: [
+      {
+        name: 'Stat',
+        preview: 'stat-card',
+        code: `<StatCard
+  value="$78M"
+  description="Potential losses prevented through proactive threat detection."
+/>`
+      },
+      {
+        name: 'Service',
+        preview: 'service-card',
+        code: `<ServiceCard
+  index="01"
+  slug="penetration-testing"
+  title="Penetration testing"
+  description="Real-world attack simulation."
+/>`
+      },
+      {
+        name: 'Testimonial',
+        preview: 'testimonial-card',
+        code: `<TestimonialCard
+  quote="Resilience is rehearsed."
+  name="Maya Chen"
+  role="VP Security"
+  monogram="MC"
+/>`
+      },
+      {
+        name: 'Case',
+        preview: 'case-card',
+        code: `<NuxtLink class="case-card" :to="'/cases/' + item.slug">
+  <CaseArt :variant="item.variant" :meta="item.meta" />
+  <div class="case-card__meta">
+    <h3>{{ item.title }}</h3>
+    <p>{{ item.description }}</p>
+  </div>
+</NuxtLink>`
+      },
+      {
+        name: 'Insight',
+        preview: 'insight-card',
+        code: `<InsightCard
+  :item="{
+    slug: 'zero-trust-security-explained',
+    variant: 'vortex',
+    tag: 'FIELD NOTE / 04',
+    title: 'Zero trust, explained.',
+    description: 'What it changes and what it does not.'
+  }"
+/>`
+      },
+      {
+        name: 'Plan',
+        preview: 'plan-card',
+        code: `<PlanCard
+  :plan="plan"
+  billing="annually"
+  @action="handlePlanAction"
+/>`
+      }
+    ]
   },
   {
     index: '04',
     tag: 'INTERACTION',
     count: '03 COMPONENTS',
     title: 'Disclosure & tools',
-    items: ['FaqRow', 'FilterToolbar', 'Share buttons']
+    items: [
+      {
+        name: 'FaqRow',
+        preview: 'faq-item',
+        code: `<FaqItem
+  id="faq-1"
+  question="How fast can you start?"
+  answer="Most audits begin within five business days."
+  :open="openId === 'faq-1'"
+  @toggle="toggleFaq('faq-1')"
+/>`
+      },
+      {
+        name: 'FilterToolbar',
+        preview: 'filter-toolbar',
+        code: `<FilterToolbar
+  v-model="activeFilter"
+  :options="filterOptions"
+  sort-label="SORTED BY / LATEST"
+/>`
+      },
+      {
+        name: 'Share buttons',
+        preview: 'share-buttons',
+        code: `<ShareButtons
+  url="https://corvus.security/insights/zero-trust-security-explained"
+  title="Zero trust, explained."
+/>`
+      }
+    ]
   },
   {
     index: '05',
     tag: 'FORMS',
     count: '04 COMPONENTS',
     title: 'Request flows',
-    items: ['Audit request', 'Trust report', 'Brief form', 'Mini brief']
+    items: [
+      {
+        name: 'Audit request',
+        preview: 'audit-form',
+        code: `<AuditRequestForm />`
+      },
+      {
+        name: 'Trust report',
+        preview: 'trust-form',
+        code: `<TrustReportForm :options="trustReportOptions" />`
+      },
+      {
+        name: 'Brief form',
+        preview: 'brief-form',
+        code: `<InsightsBriefForm />`
+      },
+      {
+        name: 'Mini brief',
+        preview: 'brief-mini',
+        code: `<InsightsBriefMiniForm />`
+      }
+    ]
   },
   {
     index: '06',
     tag: 'DATA & EDITORIAL',
     count: '04 COMPONENTS',
     title: 'Reading & data',
-    items: ['Table / Data', 'Quote / Pull', 'Callout / Field note', 'Card / Playbook']
+    items: [
+      {
+        name: 'Table / Data',
+        preview: 'data-table',
+        code: `<DataTable
+  :columns="columns"
+  :rows="rows"
+  min-width="420px"
+/>`
+      },
+      {
+        name: 'Quote / Pull',
+        preview: 'pull-quote',
+        code: `<PullQuote
+  quote="Resilience is rehearsed, not improvised."
+  attribution="Corvus / Field note 04"
+/>`
+      },
+      {
+        name: 'Callout / Field note',
+        preview: 'field-note',
+        code: `<FieldNoteCallout
+  label="FIELD NOTE / 01"
+  text="Recovery starts long before the incident."
+/>`
+      },
+      {
+        name: 'Card / Playbook',
+        preview: 'playbook-card',
+        code: `<PlaybookCard
+  index="01"
+  title="Map the first hour"
+  body="Define who decides and who communicates."
+  icon="shield"
+/>`
+      }
+    ]
   },
   {
     index: '07',
     tag: 'FORM CONTROLS',
     count: '11 COMPONENTS',
     title: 'Fields & controls',
-    items: ['Text', 'Select', 'Textarea', 'Checkbox', 'Radio', 'Switch', 'Number', 'Slider', 'Date', 'Search', 'File']
+    items: [
+      {
+        name: 'Text',
+        preview: 'field-text',
+        code: `<FieldText
+  v-model="name"
+  label="Full name"
+  placeholder="Jane Doe"
+/>`
+      },
+      {
+        name: 'Select',
+        preview: 'field-select',
+        code: `<FieldSelect
+  v-model="theme"
+  label="Theme"
+  :options="['health', 'insurance']"
+/>`
+      },
+      {
+        name: 'Textarea',
+        preview: 'field-textarea',
+        code: `<FieldTextarea
+  v-model="message"
+  label="Message"
+  :rows="3"
+/>`
+      },
+      {
+        name: 'Checkbox',
+        preview: 'control-checkbox',
+        code: `<ControlCheckbox
+  v-model="consent"
+  label="I agree to be contacted"
+/>`
+      },
+      {
+        name: 'Radio',
+        preview: 'control-radio',
+        code: `<ControlRadio
+  v-model="scope"
+  name="scope"
+  label="30-day audit"
+  value="audit"
+/>`
+      },
+      {
+        name: 'Switch',
+        preview: 'control-switch',
+        code: `<ControlSwitch
+  v-model="alerts"
+  label="Email alerts"
+/>`
+      },
+      {
+        name: 'Number',
+        preview: 'field-number',
+        code: `<FieldNumber
+  v-model="seats"
+  label="Team size"
+  :min="1"
+  :max="50"
+/>`
+      },
+      {
+        name: 'Slider',
+        preview: 'control-slider',
+        code: `<ControlSlider
+  v-model="readiness"
+  label="Readiness"
+  suffix="%"
+/>`
+      },
+      {
+        name: 'Date',
+        preview: 'field-date',
+        code: `<FieldDate v-model="date" label="Target date" />`
+      },
+      {
+        name: 'Search',
+        preview: 'field-search',
+        code: `<FieldSearch
+  v-model="query"
+  placeholder="Search insights"
+/>`
+      },
+      {
+        name: 'File',
+        preview: 'field-file',
+        code: `<FieldFile v-model="file" label="Attachment" />`
+      }
+    ]
   },
   {
     index: '08',
     tag: 'PAGE MODULES',
     count: '04 COMPONENTS',
     title: 'Page building blocks',
-    items: ['Value card', 'Person card', 'Engagement card', 'Service index panel']
+    items: [
+      {
+        name: 'Value card',
+        preview: 'value-card',
+        code: `<ValueCard
+  index="01"
+  icon="scan"
+  title="See exposure earlier"
+  body="Continuous visibility across cloud and identity."
+  tag="SIGNAL / EARLY"
+/>`
+      },
+      {
+        name: 'Person card',
+        preview: 'person-card',
+        code: `<PersonCard
+  index="01"
+  initials="AR"
+  tag="SECURITY"
+  name="Avery Reed"
+  role="Principal Architect"
+  theme="sand"
+/>`
+      },
+      {
+        name: 'Engagement card',
+        preview: 'engagement-card',
+        code: `<EngagementCard
+  tag="RETAINER / 01"
+  icon="repeat"
+  title="Ongoing defense"
+  body="A standing team for monitoring and response."
+  best-for="Best for scale-ups"
+  theme="light"
+/>`
+      },
+      {
+        name: 'Service index panel',
+        preview: 'service-index',
+        code: `<ServiceIndexPanel
+  :items="serviceIndexItems"
+  kicker="SERVICE INDEX / 04"
+  meta="CORVUS / 2026"
+/>`
+      }
+    ]
   }
 ]
 

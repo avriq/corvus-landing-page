@@ -2,7 +2,7 @@
 
 A modern landing page template for digital products and B2B services, with a complete sample implementation for **Corvus** — an enterprise cybersecurity brand. Built with **Nuxt 4 + Vue 3 + TypeScript**, static-first, lightweight, and ready to connect to a backend or CRM.
 
-This is more than a single page: it includes a main landing page, the **Nebula** product page, a services index with detail pages, a case studies index with detail pages, an insights library with article pages, an about page, a trust center, a schedule audit conversion page, legal pages, and reusable lead-capture forms.
+This is more than a single page: it includes a main landing page, the **Nebula** product page, services and case studies indexes with detail pages, an insights library with article pages, an about page, a trust center, a careers page, a schedule audit conversion page, legal pages, reusable lead-capture forms, and a three-chapter **Documentation** area (Getting started, Foundations, UI Kit) with theme guides and a visual component inventory.
 
 ## What this landing page is for
 
@@ -36,19 +36,23 @@ It can also be adapted for fintech, healthtech, developer tools, AI products, or
 - `/insights/[slug]` — article detail: hero, article body, and CTA.
 - `/trust` — trust center: certifications, security practices, subprocessors, report request form, and responsible disclosure.
 - `/careers` — careers page: culture, values, open roles, hiring process, and CTA.
-- `/documentation` — documentation home: what the design system is, how to use it, how to ship a page, and the AI/agent workflow (`AGENTS.md`, project skill, references).
-- `/documentation/foundations` — foundations: grid, color tokens, typography & spacing, rules & motion, accessibility & QA.
-- `/documentation/ui-kit` — UI Kit inventory, component usage, and page patterns.
+- `/documentation` — getting started: system overview, how to use the kit, how to ship a page, theme setup (activate a preset, generate from brand colors, manual or agent workflow), the AI/agent workflow, and the docs map.
+- `/documentation/foundations` — foundations: grid, color tokens, 16 predefined themes with business fit and palette swatches, typography & spacing, rules & motion, accessibility & QA.
+- `/documentation/ui-kit` — UI Kit inventory (40 items across 8 groups with live visual previews and usage snippets), component usage, and page patterns.
+
+Documentation layouts use a sticky chapter navigator, a sticky left rail with chapter/TOC navigation on desktop, and an accessible mobile chapter switcher.
 - `/schedule-audit` — conversion page: hero with audit request form, working session steps, promise/testimonial, and FAQ.
 - `/privacy` — Privacy Policy.
 - `/terms` — Terms & Conditions.
 
-All pages are prerendered at build time. A global audit dialog is available through `useAudit()` and can be opened from header/CTA buttons.
+All pages are prerendered at build time. The audit request flow lives at `/schedule-audit`; reusable `AuditDialog.vue` and form components are available for custom trigger flows.
 
 ## Key features
 
 - **Static-first and SEO/GEO-ready** — prerendered pages, canonical URLs, Open Graph/Twitter cards, `/og-image.png`, JSON-LD `@graph` (`Organization`, `WebSite`, `BreadcrumbList`, page schema, `FAQPage`), plus `/robots.txt`, `/sitemap.xml`, and `/llms.txt`.
-- **Lead-capture forms** — audit dialog and `/schedule-audit` form submit to `POST /api/audit`; the Trust Center report form submits to `POST /api/report-request`; the insights newsletter form submits to `POST /api/subscribe`. All have client and server validation, honeypots, and consent checks where relevant.
+- **Built-in documentation** — three-chapter design-system docs with sticky chapter/TOC navigation, theme setup guides for manual and agent workflows, and a data-driven UI Kit catalog showing visual previews and code snippets.
+- **16 theme presets + generator** — cybersecurity, SaaS, health, insurance, real estate, construction, non-profit, auto garage, education, psychology, finance/legal, hospitality, wellness/beauty, creative agency, logistics, and agriculture; generate a custom token scale from three brand colors.
+- **Lead-capture forms** — `/schedule-audit` submits to `POST /api/audit`; `AuditDialog.vue` shares the same audit flow when mounted in a custom trigger; the Trust Center report form submits to `POST /api/report-request`; the insights newsletter form submits to `POST /api/subscribe`. All have client and server validation, honeypots, and consent checks where relevant.
 - **Optional backend** — payloads can be forwarded to a webhook, CRM, or email provider using a bearer secret from environment variables.
 - **Centralized content** — all copy, pricing, FAQ, testimonials, case studies, services, insights, and links live in typed TypeScript data files.
 - **Native CSS + design tokens** — no runtime CSS-in-JS and no heavy animation framework.
@@ -86,11 +90,15 @@ pnpm generate   # static output in .output/public
 
 ```text
 app/
-  app.vue                      # shell: header, main, footer, audit dialog
+  app.vue                      # shell: header, main, footer
   assets/css/main.css          # tokens + reset + grid/editorial helpers + reveal
-  assets/css/themes.css        # predefined business color palettes
-  components/                  # UI: buttons, cards, FAQ, dialogs, forms, field controls, artwork
+  assets/css/themes.css        # 16 predefined business color palettes
+  assets/css/docs.css          # documentation shell, hero, sticky rail, chapters, and doc primitives
+  components/                  # UI: buttons, cards, markers, FAQ, dialogs, forms, field controls, artwork
+                               # plus docs shell: DocsHero, DocsLayout, SectionLabel, StatusChip,
+                               # AvatarInitials, AvatarStack, ButtonLink, ShareButtons
   sections/                    # landing + nebula + audit + cases + services + insights + about + trust + careers
+                               # + documentation (GettingStartedContent, FoundationsContent, UiKitContent, UiKitPreview)
   pages/
     index.vue                  # landing page composition
     nebula.vue                 # Nebula product page
@@ -104,6 +112,9 @@ app/
     insights/index.vue         # insights library
     insights/[slug].vue        # insight article
     trust.vue                  # trust center
+    documentation/index.vue    # documentation chapter 1: getting started
+    documentation/foundations.vue # documentation chapter 2: foundations
+    documentation/ui-kit.vue   # documentation chapter 3: UI Kit
     privacy.vue                # legal page
     terms.vue                  # legal page
   data/
@@ -117,6 +128,7 @@ app/
     careers.ts                 # careers page content
     insights.ts                # insights library and article content
     trust.ts                   # trust center content
+    documentation.ts           # docs chapters, TOC, UI Kit groups, theme presets and theme setup content
   composables/useAudit.ts      # audit dialog state
   composables/usePageSeo.ts    # metadata, canonical, OG/Twitter, JSON-LD @graph
   plugins/reveal.ts            # v-reveal directive (IntersectionObserver)
@@ -139,8 +151,10 @@ skills/corvus-template/        # tool-agnostic agent skill
 ## Quick customization
 
 - **Brand and metadata** — update title, description, Open Graph, and theme color in `nuxt.config.ts`.
-- **Colors, typography, spacing** — switch presets with `htmlAttrs['data-theme']` in `nuxt.config.ts` and `app/assets/css/themes.css`, or update base tokens in `app/assets/css/main.css`.
-- **Content** — update copy in `app/data/landing.ts`, `nebula.ts`, `audit.ts`, `cases.ts`, `services.ts`, `servicesIndex.ts`, `about.ts`, `insights.ts`, `trust.ts`, and `careers.ts`.
+- **Colors, typography, spacing** — switch presets with `htmlAttrs['data-theme']` in `nuxt.config.ts` and `app/assets/css/themes.css`, or update base tokens in `app/assets/css/main.css`. Predefined themes are browsable at `/documentation/foundations#themes`; activation and custom-brand workflows are at `/documentation#theme-setup`.
+- **Content** — update copy in `app/data/landing.ts`, `nebula.ts`, `audit.ts`, `cases.ts`, `services.ts`, `servicesIndex.ts`, `about.ts`, `insights.ts`, `trust.ts`, `careers.ts`, and `documentation.ts`.
+- **Documentation** — chapter metadata, TOC, theme presets, and UI Kit groups live in `app/data/documentation.ts`; docs content and previews live in `app/sections/documentation/` (`GettingStartedContent.vue`, `FoundationsContent.vue`, `UiKitContent.vue`, `UiKitPreview.vue`).
+- **Navigation** — primary header links live in `navLinks` (`app/data/landing.ts`) and use real routes; footer links use `companyLinks`, `legalLinks`, and `socialLinks` (placeholder `#` links are hidden). Keep hash links for in-page anchors only (for example `#cases` on the homepage or `#audit-form` on `/schedule-audit`).
 - **Forms and CTAs** — edit `AuditDialog.vue`, `AuditRequestForm.vue`, `TrustReportForm.vue`, `InsightsBriefForm.vue`, `InsightsBriefMiniForm.vue`, and `useAudit.ts`.
 - **Legal pages** — edit `app/pages/privacy.vue` and `app/pages/terms.vue`.
 - **Add a page** — create a file under `app/pages/`, then add `prerender: true` in `routeRules` if needed.
@@ -152,7 +166,7 @@ When connecting a CMS later, replace imports in `app/data/` with `useFetch` or s
 
 Design tokens cover palette, semantic surface/text roles, spacing, radius, typography, layout, and control sizes. Primitive values live in `:root` in `app/assets/css/main.css`; components use variables such as `var(--ink-900)`, `var(--accent-500)`, and `var(--radius-xl)`.
 
-Predefined palettes live in `app/assets/css/themes.css`: `cybersecurity` (default), `saas-tech`, `health`, `insurance`, `real-estate`, `construction`, `non-profit`, `auto-garage`, `education`, `psychology`, `finance-legal`, `hospitality`, `wellness-beauty`, `creative-agency`, `logistics`, and `agriculture`. Set `app.head.htmlAttrs['data-theme']` in `nuxt.config.ts` to switch.
+Predefined palettes live in `app/assets/css/themes.css`: `cybersecurity` (default), `saas-tech`, `health`, `insurance`, `real-estate`, `construction`, `non-profit`, `auto-garage`, `education`, `psychology`, `finance-legal`, `hospitality`, `wellness-beauty`, `creative-agency`, `logistics`, and `agriculture`. Set `app.head.htmlAttrs['data-theme']` in `nuxt.config.ts` to switch. Each preset's business fit and palette swatches are documented at `/documentation/foundations#themes`, and the manual/agent activation guide lives at `/documentation#theme-setup`.
 
 ### Bring your own colors (3 brand colors → full palette)
 
@@ -219,7 +233,7 @@ The agent should read `business-adaptation.md`, select the `hospitality` theme, 
 Apply the insurance color palette to this template.
 ```
 
-The agent should read `themes.md`, set `htmlAttrs['data-theme'] = 'insurance'` in `nuxt.config.ts`, check contrast and hard-coded accent colors, and run typecheck without rewriting the page structure.
+The agent should read `themes.md`, set `htmlAttrs['data-theme'] = 'insurance'` in `nuxt.config.ts`, check contrast and hard-coded accent colors, and run typecheck without rewriting the page structure. The same workflow is documented in-app at `/documentation#theme-setup`.
 
 **Generate a palette from brand colors** — uses the theme generator.
 
@@ -242,7 +256,7 @@ The agent should run `npm run theme:create -- --name <key> --primary ... --secon
 
 All forms validate input on the client before submitting to a server endpoint:
 
-- **Audit** — `AuditDialog.vue` and `/schedule-audit` submit to `POST /api/audit`.
+- **Audit** — `/schedule-audit` submits to `POST /api/audit`; `AuditDialog.vue` reuses the same flow when mounted.
 - **Trust Center reports** — `TrustReportForm.vue` submits to `POST /api/report-request`.
 - **Insights newsletter** — `InsightsBriefForm.vue` / `InsightsBriefMiniForm.vue` submit to `POST /api/subscribe`.
 

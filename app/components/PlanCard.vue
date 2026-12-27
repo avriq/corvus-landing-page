@@ -9,7 +9,7 @@ const props = defineProps<{
 }>()
 
 defineEmits<{
-  (e: 'audit', planName: string): void
+  (e: 'action', planName: string): void
 }>()
 
 const price = computed(() =>
@@ -43,7 +43,7 @@ const period = computed(() =>
       type="button"
       class="plan-card__cta"
       :class="{ 'plan-card__cta--featured': plan.featured }"
-      @click="$emit('audit', plan.name)"
+      @click="$emit('action', plan.name)"
     >
       <span>Schedule audit</span>
       <ChevronRight :size="16" :stroke-width="2" aria-hidden="true" />

@@ -1,18 +1,14 @@
 <script setup lang="ts">
 import type { Component } from 'vue'
-import { ref } from 'vue'
 import {
   ArrowUpRight,
   ChevronRight,
   Cloud,
-  Link as LinkIcon,
-  Linkedin,
   Route,
   ScanSearch,
   ScrollText,
   ShieldCheck,
-  Sparkles,
-  Twitter
+  Sparkles
 } from 'lucide-vue-next'
 import type { InsightArticle, InsightArticleDetail } from '~/data/insights'
 
@@ -34,37 +30,9 @@ const articleIcons: Record<InsightArticle['icon'], Component> = {
 
 const nextIcon = computed(() => articleIcons[props.nextArticle.icon])
 
-const requestUrl = useRequestURL()
-const shareUrl = computed(() => requestUrl.href)
-const encodedUrl = computed(() => encodeURIComponent(shareUrl.value))
-const linkedInUrl = computed(
-  () => `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl.value}`
-)
-const twitterUrl = computed(
-  () =>
-    `https://twitter.com/intent/tweet?url=${encodedUrl.value}&text=${encodeURIComponent(
-      props.article.title
-    )}`
-)
-
 const fieldNoteLabel = computed(
   () => `FIELD NOTE / ${props.article.tag.split('/').pop()?.trim() ?? '01'}`
 )
-
-const copied = ref(false)
-
-async function copyLink() {
-  if (!import.meta.client) return
-  try {
-    await navigator.clipboard.writeText(shareUrl.value)
-    copied.value = true
-    window.setTimeout(() => {
-      copied.value = false
-    }, 2000)
-  } catch {
-    copied.value = false
-  }
-}
 </script>
 
 <template>
@@ -210,35 +178,7 @@ async function copyLink() {
       </article>
 
       <aside class="insight-article__rail insight-article__rail--right" aria-label="Share and subscribe">
-        <div class="insight-share">
-          <p class="insight-article__label">SHARE</p>
-          <div class="insight-share__buttons">
-            <a
-              :href="linkedInUrl"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Share on LinkedIn"
-            >
-              <Linkedin :size="17" :stroke-width="1.8" aria-hidden="true" />
-            </a>
-            <a
-              :href="twitterUrl"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Share on X"
-            >
-              <Twitter :size="17" :stroke-width="1.8" aria-hidden="true" />
-            </a>
-            <button
-              type="button"
-              :class="{ 'is-copied': copied }"
-              :aria-label="copied ? 'Link copied' : 'Copy article link'"
-              @click="copyLink"
-            >
-              <LinkIcon :size="17" :stroke-width="1.8" aria-hidden="true" />
-            </button>
-          </div>
-        </div>
+        <ShareButtons :title="article.title" />
 
         <InsightsBriefMiniForm />
 
@@ -839,38 +779,6 @@ async function copyLink() {
   color: #ffffff;
 }
 
-.insight-share {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.insight-share__buttons {
-  display: flex;
-  gap: 8px;
-}
-
-.insight-share__buttons a,
-.insight-share__buttons button {
-  display: grid;
-  width: 40px;
-  height: 40px;
-  place-items: center;
-  border: 1px solid var(--neutral-200);
-  border-radius: 50%;
-  background: var(--paper-50);
-  color: var(--ink-900);
-  transition:
-    border-color 0.2s ease,
-    color 0.2s ease,
-    transform 0.2s var(--ease-out);
-}
-
-.insight-share__buttons button.is-copied {
-  border-color: var(--accent-500);
-  color: var(--accent-700);
-}
-
 .insight-audit-mini {
   display: flex;
   flex-direction: column;
@@ -917,13 +825,6 @@ async function copyLink() {
 @media (hover: hover) {
   .insight-article__toc-item:hover {
     color: var(--ink-900);
-  }
-
-  .insight-share__buttons a:hover,
-  .insight-share__buttons button:hover {
-    border-color: var(--accent-500);
-    color: var(--accent-700);
-    transform: translateY(-2px);
   }
 
   .insight-next:hover {

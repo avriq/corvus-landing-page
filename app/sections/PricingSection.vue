@@ -8,7 +8,7 @@ function toggleBilling() {
   billing.value = billing.value === 'annually' ? 'monthly' : 'annually'
 }
 
-function handleAudit(planName: string) {
+function handlePlanAction(planName: string) {
   navigateTo({ path: '/schedule-audit', query: { plan: planName } })
 }
 </script>
@@ -66,7 +66,7 @@ function handleAudit(planName: string) {
           :plan="plan"
           :billing="billing"
           v-reveal="index * 60"
-          @audit="handleAudit"
+          @action="handlePlanAction"
         />
       </div>
     </div>
