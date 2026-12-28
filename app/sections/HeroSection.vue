@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ArrowUpRight, Landmark } from 'lucide-vue-next'
+import { heroCase } from '~/data/landing'
 
 const gridLines = [57, 71.5, 86]
 </script>
@@ -50,17 +51,24 @@ const gridLines = [57, 71.5, 86]
       <div class="hero__feature hero-anim" style="--delay: 0.5s">
         <div class="hero__thumb" aria-hidden="true">
           <Landmark :size="22" :stroke-width="1.8" />
-          <span>BANKING / 2026</span>
+          <div class="hero__thumb-meta">
+            <span>FEATURED CASE</span>
+            <span>{{ heroCase.meta }}</span>
+          </div>
         </div>
-        <a class="hero__case" href="#cases">
-          <span class="hero__case-title">Global Banking Infrastructure Security</span>
+        <NuxtLink class="hero__case" :to="heroCase.href">
+          <div class="hero__case-copy">
+            <span class="hero__case-kicker">{{ heroCase.kicker }}</span>
+            <span class="hero__case-title">{{ heroCase.title }}</span>
+          </div>
+          <span class="hero__case-result">{{ heroCase.result }}</span>
           <span class="hero__case-link">
-            View case
+            {{ heroCase.cta }}
             <span class="hero__case-arrow" aria-hidden="true">
               <ArrowUpRight :size="13" :stroke-width="2" />
             </span>
           </span>
-        </a>
+        </NuxtLink>
       </div>
     </div>
   </section>
@@ -70,7 +78,9 @@ const gridLines = [57, 71.5, 86]
 .hero {
   position: relative;
   display: flex;
-  min-height: 840px;
+  min-height: 720px;
+  min-height: max(720px, 100vh);
+  min-height: max(720px, 100svh);
   overflow: hidden;
   background: #17120f;
   color: #ffffff;
@@ -111,7 +121,7 @@ const gridLines = [57, 71.5, 86]
 .hero__signal {
   position: absolute;
   z-index: 0;
-  top: 160px;
+  top: clamp(100px, 14vh, 160px);
   right: 100px;
   width: 620px;
   aspect-ratio: 1;
@@ -149,17 +159,24 @@ const gridLines = [57, 71.5, 86]
 .hero__inner {
   position: relative;
   z-index: 2;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  gap: 28px;
-  min-height: 840px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 480px);
+  grid-template-rows: auto auto;
+  align-content: center;
+  align-items: start;
+  column-gap: 40px;
+  row-gap: 28px;
+  min-height: 720px;
+  min-height: max(720px, 100vh);
+  min-height: max(720px, 100svh);
   padding-top: 132px;
   padding-bottom: 48px;
 }
 
 .hero__copy {
   display: flex;
+  grid-column: 1;
+  grid-row: 1;
   flex-direction: column;
   gap: 20px;
   max-width: 800px;
@@ -207,6 +224,8 @@ const gridLines = [57, 71.5, 86]
 
 .hero__actions {
   display: flex;
+  grid-column: 1;
+  grid-row: 2;
   align-items: center;
   flex-wrap: wrap;
   gap: 14px;
@@ -238,66 +257,105 @@ const gridLines = [57, 71.5, 86]
 }
 
 .hero__feature {
-  position: absolute;
-  top: 544px;
-  right: var(--page-pad);
   display: flex;
-  align-items: center;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  justify-self: end;
+  align-items: stretch;
   gap: 12px;
   max-width: 100%;
+  translate: 0 0;
+  transition:
+    gap 0.32s var(--ease-out),
+    translate 0.32s var(--ease-out);
 }
 
 .hero__thumb {
   display: flex;
+  width: 168px;
+  min-height: 126px;
+  flex: none;
   flex-direction: column;
   justify-content: space-between;
-  width: 168px;
-  height: 126px;
-  flex: none;
   padding: 18px 20px;
   overflow: hidden;
   border-radius: 20px;
+  transition: border-radius 0.32s var(--ease-out);
   background:
     radial-gradient(120px 120px at 82% 22%, rgba(255, 210, 166, 0.82), transparent 70%),
     linear-gradient(135deg, #d7471c 0%, #1a0b08 55%, #7e2a16 100%);
   color: #ffffff;
 }
 
-.hero__thumb span {
+.hero__thumb-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
   font-family: var(--font-mono);
-  font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.04em;
 }
 
+.hero__thumb-meta span:first-child {
+  color: var(--accent-soft-text);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+}
+
+.hero__thumb-meta span:last-child {
+  font-size: 11px;
+}
+
 .hero__case {
   display: flex;
+  width: 300px;
+  min-height: 160px;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 16px;
-  width: 236px;
-  min-height: 126px;
+  gap: 10px;
   padding: 18px;
   border-radius: 22px;
   background: var(--paper-100);
   color: var(--ink-900);
+  text-decoration: none;
   transition:
-    transform 0.32s var(--ease-out),
+    border-radius 0.32s var(--ease-out),
     box-shadow 0.32s var(--ease-out);
 }
 
+.hero__case-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hero__case-kicker {
+  color: var(--accent-700);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 500;
+  line-height: 13px;
+  letter-spacing: 0.06em;
+}
+
 .hero__case-title {
-  max-width: 176px;
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 600;
   letter-spacing: -0.02em;
-  line-height: 21px;
+  line-height: 22px;
+}
+
+.hero__case-result {
+  color: var(--neutral-600);
+  font-size: 11px;
+  line-height: 16px;
 }
 
 .hero__case-link {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  margin-top: auto;
   font-size: 12px;
   font-weight: 500;
 }
@@ -328,23 +386,46 @@ const gridLines = [57, 71.5, 86]
 }
 
 @media (hover: hover) {
-  .hero__case:hover {
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.32);
-    transform: translateY(-3px);
+  .hero__feature:hover {
+    gap: 0;
+    translate: 0 -3px;
   }
 
-  .hero__case:hover .hero__case-arrow {
+  .hero__feature:hover .hero__thumb {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  .hero__feature:hover .hero__case {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.32);
+    transform: none;
+  }
+
+  .hero__feature:hover .hero__case-arrow {
     transform: translate(2px, -2px);
   }
 }
 
 @media (max-width: 1320px) {
+  .hero {
+    min-height: 760px;
+    min-height: max(760px, 100vh);
+    min-height: max(760px, 100svh);
+  }
+
   .hero__feature {
-    position: static;
     align-self: flex-start;
   }
 
   .hero__inner {
+    display: flex;
+    min-height: 760px;
+    min-height: max(760px, 100vh);
+    min-height: max(760px, 100svh);
+    flex-direction: column;
+    justify-content: center;
     gap: 24px;
   }
 }
@@ -356,15 +437,12 @@ const gridLines = [57, 71.5, 86]
     width: min(54vw, 560px);
     opacity: 0.8;
   }
-
-  .hero__inner {
-    min-height: 800px;
-  }
 }
 
 @media (max-width: 760px) {
   .hero {
-    min-height: 0;
+    min-height: 100vh;
+    min-height: 100svh;
   }
 
   .hero__signal {
@@ -375,7 +453,8 @@ const gridLines = [57, 71.5, 86]
   }
 
   .hero__inner {
-    min-height: 0;
+    min-height: 100vh;
+    min-height: 100svh;
     gap: 22px;
     padding-top: 132px;
     padding-bottom: 40px;

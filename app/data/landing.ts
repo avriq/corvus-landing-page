@@ -16,6 +16,15 @@ export interface CaseStudy {
   description: string
 }
 
+export interface HeroCase {
+  kicker: string
+  title: string
+  result: string
+  meta: string
+  cta: string
+  href: string
+}
+
 export interface Service {
   index: string
   slug: string
@@ -132,6 +141,15 @@ export const cases: CaseStudy[] = [
     description: 'Securing cloud platforms for enterprise operations.'
   }
 ]
+
+export const heroCase: HeroCase = {
+  kicker: 'FEATURED CASE STUDY / FINANCE',
+  title: 'Audit-ready global bank in 8 weeks',
+  result: '0 critical findings · 23 exposures closed',
+  meta: 'FINANCE / 2026',
+  cta: 'Read case study',
+  href: '/cases/global-banking-infrastructure-security'
+}
 
 export const services: Service[] = [
   {
